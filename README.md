@@ -65,7 +65,6 @@ https://archive.ics.uci.edu/dataset/967/phiusiil+phishing+url+dataset
 | 6 | The subdomain collapse is a false-alarm cascade | Phishing recall stays at 1.00 while safe-URL accuracy drops to 0.0003; real subdomains appear in 2.88% of safe vs 54.34% of phishing URLs |
 | 7 | A real evasion attack is hidden | Moving phishing domains to `.com/.net/.org/.co` lowers template-neutral phishing recall from 0.7254 to 0.6142 |
 | 8 | Typosquatting goes undetected | Typo variants of legitimate domains are accepted as safe by both models |
-
 | 9 | The rule and Logistic Regression are statistically indistinguishable; XGBoost adds little | LR: 46 vs 43 discordant pairs, p = 0.83, and 0.9958 ± 0.0002 for both over 5 seeds. XGBoost beats the rule on 74 vs 29 URLs, yet still misses 49% of template-like phishing (recall 0.51 [0.43, 0.59], n = 145) |
 | 10 | **Template mimicry defeats the model (new attack)** | Rewriting phishing URLs as `https://www.<same host>` drops phishing recall from 0.9895 to **0.1759**: 82% evade without changing the domain. The template-neutral model is unaffected (0.7254) |
 | 11 | Host-disjoint splits still leak registered domains | 7,667 of 34,354 test URLs share a registered domain with training. On a registered-domain-disjoint split the rule beats the model (0.9954 vs 0.9938, McNemar p = 8.5 × 10⁻⁷) and template mimicry lets 91% of phishing through |
