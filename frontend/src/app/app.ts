@@ -17,7 +17,9 @@ export class App implements OnInit {
   private api = inject(PredictionService);
 
   readonly fields = FEATURES;
-  readonly deployedStatic = !['localhost', '127.0.0.1'].includes(window.location.hostname);
+  // Only the GitHub Pages copy has no API; localhost, Docker Compose and the EC2
+  // deployment all serve /api through a proxy, so predictions are enabled there.
+  readonly deployedStatic = window.location.hostname.endsWith('.github.io');
   readonly examples = [
     { label: 'Try a safe URL', url: 'https://www.southbankmosaics.com' },
     { label: 'Try a phishing URL', url: 'http://login-apple.com/verify' },
