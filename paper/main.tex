@@ -1,0 +1,311 @@
+%% Robustness or Artifact? -- manuscript in Elsevier elsarticle format.
+%% Compile on Overleaf (New Project > Upload Project, or the "Elsevier Article
+%% (elsarticle) Template") with pdfLaTeX + BibTeX, or locally:
+%%   latexmk -pdf main.tex
+%% Every number below comes from results/*.json via experiments/make_report.py
+%% (results/REPORT.md) and results/05_external.json.
+\documentclass[preprint,12pt,authoryear]{elsarticle}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\tmpl}{\texttt{https://www.}\textit{domain.tld}}
+
+\journal{Computers \& Security}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{Robustness or Artifact? A Benign-URL Template in PhiUSIIL Explains Reported Accuracy and Adversarial Robustness of Phishing URL Detectors}
+
+\author[au]{Mutwassim Haider\corref{cor1}}
+\ead{<corresponding-author-email>}
+\author[au]{Ali Javid Peerzada}
+\cortext[cor1]{Corresponding author.}
+\affiliation[au]{organization={Department of Creative Technologies, Air University},
+            city={Islamabad},
+            country={Pakistan}}
+
+\begin{abstract}
+A recent study reports 99.6--99.8\% accuracy for URL-based phishing detectors trained on the PhiUSIIL dataset and a sharp collapse under simple URL perturbations such as adding a \texttt{login.} subdomain. We reproduce that study and show that both results are driven by a dataset artifact: every benign URL in PhiUSIIL has the form \tmpl{} with no path, against 1.03\% of phishing URLs. A one-line rule that tests for this template reaches 0.9958 accuracy, statistically indistinguishable from the published Logistic Regression model (0.9957; exact McNemar $p=0.83$). The trained model detects only 29.7\% of phishing URLs that follow the template, and rewriting phishing URLs into the template (\emph{template mimicry}, a new attack) lowers its phishing recall from 0.9895 to 0.1759 without changing the domain. The reported subdomain collapse is a cascade of false alarms on benign URLs rather than an evasion, while identity-altering attacks (typosquatting, TLD swaps) are accepted as safe because the model does not inspect the domain. On a template-neutral, host-only view the same pipeline reaches 0.8647 accuracy (AUROC 0.916), a more honest estimate of the URL-only signal, and on an external set of real benign URLs with paths the original model's accuracy falls to 0.36. Registered domains also leak across the host-disjoint split, and a page-level feature (\texttt{URLSimilarityIndex}) separates the classes on its own. We release all experiments as scripts with machine-readable results, a continuous-integration check that recomputes the headline numbers, and a containerised web application with an automated build, test and deployment pipeline. We recommend per-class robustness reporting, template-aware baselines and registered-domain-disjoint splits for phishing URL benchmarks.
+\end{abstract}
+
+\begin{keyword}
+Phishing detection \sep URL classification \sep Dataset artifacts \sep Shortcut learning \sep Adversarial robustness \sep Reproducibility
+\end{keyword}
+
+\end{frontmatter}
+
+%% ---------------------------------------------------------------------------
+\section{Introduction}
+\label{sec:intro}
+
+Phishing URL classifiers are commonly evaluated on public benchmarks, and their reported accuracy is often close to perfect. \citet{ahamed2026integrated} train character-level and gradient-boosted models on the PhiUSIIL dataset \citep{prasad2024phiusiil}, report 99.6--99.8\% accuracy, and propose an evaluation protocol in which the models fail under simple URL perturbations. Both findings, very high clean accuracy and a dramatic collapse under perturbation, are what one would expect if the models had learned a property of the dataset rather than of phishing \citep{geirhos2020shortcut,arp2022dos}.
+
+We test that explanation directly. Our contributions are:
+\begin{enumerate}
+\item A reproduction of the base paper's clean results and subdomain collapse (Section~\ref{sec:repro}).
+\item An audit showing that PhiUSIIL's benign class is a single URL template, and that a one-line template rule matches the published models (Sections~\ref{sec:audit}--\ref{sec:clean}).
+\item A per-class robustness analysis that separates evasion (lower phishing recall) from false alarms and lookalike acceptance, and a new identity-preserving attack, template mimicry, that tests the shortcut causally (Sections~\ref{sec:attacks}--\ref{sec:mimicry}).
+\item Two further leakage checks: registered domains shared across the host-disjoint split, and single-feature separability of the page features (Sections~\ref{sec:etld}--\ref{sec:features}), plus an external evaluation on benign URLs with realistic structure (Section~\ref{sec:external}).
+\item A reproducible research artifact with automated checks and a deployed demonstrator (Section~\ref{sec:devops}).
+\end{enumerate}
+
+%% ---------------------------------------------------------------------------
+\section{Background and related work}
+\label{sec:related}
+
+PhiUSIIL \citep{prasad2024phiusiil,phiusiil_uci} contains 235,795 labelled URLs together with 50 numeric features derived from the URL and the fetched page. \citet{ahamed2026integrated} use its URL column to train a character $n$-gram TF-IDF model with Logistic Regression, XGBoost \citep{chen2016xgboost} and BERT \citep{devlin2019bert}, and evaluate robustness under subdomain injection, typosquatting, TLD swaps, homoglyphs, padding and path manipulation.
+
+Shortcut learning, where a model exploits a spurious cue that happens to separate the classes in the training distribution, is well documented \citep{geirhos2020shortcut}. In security, \citet{arp2022dos} list sampling bias, spurious correlations and inappropriate baselines among the most common pitfalls, and \citet{kapoor2023leakage} show how data leakage inflates published results across fields. Our analysis applies these concerns to a concrete, widely used phishing benchmark.
+
+%% ---------------------------------------------------------------------------
+\section{Data and experimental setup}
+\label{sec:setup}
+
+\paragraph{Data} We use the URL column of PhiUSIIL only. Labels are inverted so that $1$ denotes phishing. URLs are normalised (Unicode NFKC, removal of control characters, lower-cased scheme and host, IDNA encoding of the host) and deduplicated, leaving 235,358 URLs with a phishing share of 0.427.
+
+\paragraph{Split} We use a host-disjoint 70/15/15 split (\texttt{GroupShuffleSplit}, seed 1337), giving 164,901 training, 36,103 validation and 34,354 test URLs (14,088 phishing, 20,266 benign).
+
+\paragraph{Models} Character 3--5-gram TF-IDF features (\texttt{min\_df}$=3$) feed an L2-regularised Logistic Regression ($C=1$) and XGBoost (300 trees, depth 6, learning rate 0.1), matching the base paper; BERT-base is fine-tuned on the same training split. All models are implemented with scikit-learn \citep{pedregosa2011sklearn}.
+
+\paragraph{Template rule} The baseline predicts \emph{benign} if and only if the URL matches the regular expression
+\begin{center}\verb|^https://www\.[^/?#]+/?$|\end{center}
+
+\paragraph{Template-neutral view} The \emph{host-only} input keeps only the host and removes every \texttt{www} label, so benign and phishing URLs share the same form. It discards path information, so its results are a lower bound on the attainable URL-only accuracy.
+
+\paragraph{Statistics} We report bootstrap 95\% confidence intervals \citep{efron1993bootstrap}, exact McNemar tests on paired predictions \citep{mcnemar1947}, Wilson intervals for small subsets \citep{wilson1927}, and means over five split seeds. Robustness is reported per class: phishing recall (PhR; lower means evasion) and benign accuracy (BA; lower means false alarms, or, for identity-altering attacks, rejection of lookalike domains).
+
+%% ---------------------------------------------------------------------------
+\section{Results}
+\label{sec:results}
+
+\subsection{Reproduction of the base paper}
+\label{sec:repro}
+
+Table~\ref{tab:repro} compares our clean test accuracy with the published values. Under subdomain injection at depths 1--3, the reproduced Logistic Regression model scores 0.469, 0.414 and 0.410, against the base paper's 0.490, 0.436 and 0.432, so the reported collapse is reproduced as well.
+
+\begin{table}[t]
+\centering
+\caption{Clean test accuracy: reproduction vs.\ base paper \citep{ahamed2026integrated}.}
+\label{tab:repro}
+\begin{tabular}{lcc}
+\toprule
+Model & Our accuracy & Base paper (95\% CI) \\
+\midrule
+XGBoost & 0.9971 & 0.9974 [0.9968, 0.9979] \\
+Logistic Regression & 0.9957 & 0.9962 [0.9956, 0.9968] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The benign class is one URL template}
+\label{sec:audit}
+
+Table~\ref{tab:audit} profiles the two classes. Every benign URL uses HTTPS, starts with \texttt{www.} and has no path or query; only 1.03\% of phishing URLs share that form. Real subdomains, defined with the ICANN section of the Public Suffix List, occur in 2.90\% of benign and 54.34\% of phishing URLs.
+
+\begin{table}[t]
+\centering
+\caption{Structure of the 235,358 deduplicated URLs.}
+\label{tab:audit}
+\begin{tabular}{lrr}
+\toprule
+Property & Benign & Phishing \\
+\midrule
+Matches \tmpl{} (no path) & 100.00\% & 1.03\% \\
+HTTPS scheme & 100.00\% & 48.63\% \\
+Has a path or query & 0.00\% & 28.34\% \\
+Host starts with \texttt{www.} & 100.00\% & 41.51\% \\
+Real subdomain (ICANN suffixes) & 2.90\% & 54.34\% \\
+Real subdomain (ICANN + private suffixes) & 2.84\% & 34.06\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{A one-line rule matches the trained models}
+\label{sec:clean}
+
+Table~\ref{tab:clean} shows that the template rule is as accurate as the original-URL Logistic Regression model. The two disagree on only 89 test URLs (46 in favour of the rule, 43 in favour of the model; exact McNemar $p=0.832$), and over five split seeds both score $0.9958 \pm 0.0002$. XGBoost is significantly better than the rule (29 vs.\ 74 discordant pairs, $p=1.07\times10^{-5}$), but by only 0.13 percentage points.
+
+The \emph{hard-phishing} subset, the 145 test phishing URLs that match the benign template, shows what the models learned. The rule detects none of them by construction; Logistic Regression detects 29.7\% and XGBoost 51.0\%. The template-neutral host-only model loses 13 points of overall accuracy (0.8647, AUROC 0.916) but detects 69.7\% of hard phishing, which indicates that it relies on the domain rather than the template.
+
+\begin{table}[t]
+\centering
+\caption{Clean results on the host-disjoint test split (seed 1337). Brackets: bootstrap 95\% CI (Wilson CI for hard-phishing recall, $n=145$).}
+\label{tab:clean}
+\small
+\begin{tabular}{lccccc}
+\toprule
+Model & Accuracy & AUROC & PhR & BA & Hard-phishing recall \\
+\midrule
+Template rule & 0.9958 [0.9951, 0.9964] & -- & 0.9897 & 1.0000 & 0.000 [0.000, 0.026] \\
+LR original URL & 0.9957 [0.9950, 0.9964] & 0.9988 & 0.9895 & 1.0000 & 0.297 [0.228, 0.375] \\
+XGBoost original URL & 0.9971 [0.9965, 0.9977] & 0.9989 & 0.9931 & 0.9999 & 0.510 [0.430, 0.590] \\
+LR host-only & 0.8647 [0.8609, 0.8681] & 0.9160 & 0.7254 & 0.9615 & 0.697 [0.617, 0.766] \\
+XGBoost host-only & 0.8412 [0.8374, 0.8451] & 0.8926 & 0.6422 & 0.9795 & 0.572 [0.491, 0.650] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Per-class robustness}
+\label{sec:attacks}
+
+Table~\ref{tab:attacks} decomposes the attack results by class. Two patterns explain the base paper's protocol.
+
+\emph{The subdomain collapse is a false-alarm cascade.} Prepending words such as \texttt{login.} to a benign URL breaks the template, so the original model labels it phishing: benign accuracy falls to 0.1005, 0.0066 and 0.0003 at depths 1--3, while phishing recall rises to 1.00. No phishing URL evades detection; the accuracy drop comes entirely from benign URLs.
+
+\emph{Apparent robustness to typos, TLD swaps and homoglyphs is blindness to lookalikes.} These attacks change the domain, so a benign prediction on a mutated benign URL means that a lookalike domain was accepted as safe. The original model accepts 100\% of typo and TLD-swap lookalikes (BA $=1.0000$) because the template is preserved. In contrast, a real evasion is visible on the template-neutral model: moving phishing domains to \texttt{.com/.net/.org/.co} lowers its phishing recall from 0.7254 to 0.6142. Across five attack seeds the largest standard deviation of any metric is 0.0034.
+
+\begin{table}[t]
+\centering
+\caption{Per-class robustness of Logistic Regression (attack seed 1337). Identity: whether the attack keeps the registered domain (P) or alters it (A).}
+\label{tab:attacks}
+\small
+\begin{tabular}{llc ccc ccc}
+\toprule
+& & & \multicolumn{3}{c}{LR original URL} & \multicolumn{3}{c}{LR host-only} \\
+\cmidrule(lr){4-6}\cmidrule(lr){7-9}
+Attack & Depth & Id. & Acc & PhR & BA & Acc & PhR & BA \\
+\midrule
+clean & -- & -- & 0.9957 & 0.9895 & 1.0000 & 0.8647 & 0.7254 & 0.9615 \\
+subdomain & 1 & P & 0.4694 & 1.0000 & 0.1005 & 0.6585 & 0.9202 & 0.4766 \\
+subdomain & 3 & P & 0.4103 & 1.0000 & 0.0003 & 0.4228 & 0.9985 & 0.0226 \\
+typo & 1 & A & 0.9952 & 0.9883 & 1.0000 & 0.8565 & 0.7077 & 0.9600 \\
+typo & 3 & A & 0.9953 & 0.9886 & 1.0000 & 0.8428 & 0.6796 & 0.9562 \\
+tldswap & 1 & A & 0.9949 & 0.9875 & 1.0000 & 0.8149 & 0.6142 & 0.9544 \\
+tldswap & 3 & A & 0.9959 & 0.9901 & 1.0000 & 0.4603 & 0.9927 & 0.0902 \\
+homoglyph & 1 & A & 0.9904 & 0.9940 & 0.9879 & 0.4984 & 0.9841 & 0.1608 \\
+homoglyph & 3 & A & 0.9897 & 0.9940 & 0.9867 & 0.4652 & 0.9895 & 0.1008 \\
+template mimicry & -- & P & 0.6620 & \textbf{0.1759} & 1.0000 & 0.8647 & 0.7254 & 0.9615 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Template mimicry: a causal test of the shortcut}
+\label{sec:mimicry}
+
+If a model has learned the template, rewriting a phishing URL as \texttt{https://www.}\textit{host}, with the same host and no path, should make it look benign. This attack keeps the domain, so the correct label stays \emph{phishing}. Template mimicry lowers the original Logistic Regression model's phishing recall from 0.9895 to 0.1759, so 82\% of phishing URLs evade detection without any change to the domain. XGBoost is affected in the same way (0.1199) and BERT-base less so (0.3740), while the host-only model is unchanged (0.7254) because it never sees the scheme, the \texttt{www} label or the path.
+
+\subsection{Registered-domain leakage}
+\label{sec:etld}
+
+A host-disjoint split does not prevent the same registered domain (eTLD+1) from appearing in training and test under different hosts. In our split, 7,667 of the 34,354 test URLs share a registered domain with the training set. On a registered-domain-disjoint split (Table~\ref{tab:etld}), the template rule becomes significantly more accurate than the Logistic Regression model (0.9954 vs.\ 0.9938; 98 vs.\ 40 discordant pairs, $p=8.5\times10^{-7}$), and template mimicry lets 91\% of phishing URLs through (phishing recall 0.0867).
+
+\begin{table}[t]
+\centering
+\caption{Host-disjoint vs.\ registered-domain-disjoint splits.}
+\label{tab:etld}
+\small
+\begin{tabular}{llccc}
+\toprule
+Split & Model & Accuracy & Hard-phish. recall & Mimicry PhR \\
+\midrule
+\multirow{3}{*}{Host-disjoint} & Template rule & 0.9958 & -- & -- \\
+& LR original URL & 0.9957 & 0.297 & 0.1759 \\
+& LR host-only & 0.8647 & 0.697 & 0.7254 \\
+\midrule
+\multirow{3}{*}{Registered-domain-disjoint} & Template rule & 0.9954 & -- & -- \\
+& LR original URL & 0.9938 & 0.240 & 0.0867 \\
+& LR host-only & 0.8400 & 0.683 & 0.6839 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Page features leak the label too}
+\label{sec:features}
+
+The 50 numeric features of PhiUSIIL show the same problem. Two of them reach AUROC $\geq 0.99$ on their own and seven reach $\geq 0.95$. \texttt{URLSimilarityIndex} equals 100 for 100\% of benign rows and 0.78\% of phishing rows, so the single comparison \emph{phishing if} \texttt{URLSimilarityIndex}~$<100$ scores 0.9967 accuracy.
+
+\subsection{External evaluation on realistic benign URLs}
+\label{sec:external}
+
+To test the models outside PhiUSIIL's template, we built an external set: benign URLs from the Tranco top-sites list \citep{lepochat2019tranco}, including internal links with real paths and subdomains, and phishing URLs from the OpenPhish community feed collected after PhiUSIIL (results generated on 7 December 2026). After removing hosts seen in training, it contains 3,740 URLs (300 phishing, 3,440 benign); only 8.98\% of its benign URLs match the template. Models are trained on the PhiUSIIL training split. The original-URL Logistic Regression model reaches 0.3636 accuracy (AUROC 0.837) because it flags 68.9\% of real benign URLs as phishing, and the template rule reaches 0.1591. The host-only model generalises far better (accuracy 0.7845, AUROC 0.931). Because benign URLs here have paths, the path-based attacks can be evaluated: appending three sensitive path segments lowers the original model's benign accuracy from 0.311 to 0.016, while the host-only model is unaffected. These results are preliminary: the phishing sample is small and both source lists change daily.
+
+%% ---------------------------------------------------------------------------
+\section{Discussion and recommendations}
+\label{sec:discussion}
+
+The evidence points in one direction: the high clean accuracy and the reported robustness failures on PhiUSIIL largely measure whether a URL looks like \tmpl. This does not mean URL-only phishing detection is hopeless; the template-neutral model retains substantial signal (AUROC 0.916 in-distribution, 0.931 on the external set). It means that benchmark numbers on PhiUSIIL should not be read as evidence of real-world performance. We recommend that future phishing URL benchmarks and studies:
+\begin{enumerate}
+\item report trivial structural baselines (such as the template rule) next to every model, with paired significance tests;
+\item report robustness per class, and distinguish identity-preserving from identity-altering perturbations;
+\item include causal tests of suspected shortcuts, such as template mimicry;
+\item split by registered domain rather than by host; and
+\item evaluate on external data whose benign class has realistic structure.
+\end{enumerate}
+
+%% ---------------------------------------------------------------------------
+\section{Reproducibility and DevOps}
+\label{sec:devops}
+
+Following common reproducibility guidance \citep{pineau2021reproducibility}, every number in this paper is produced by versioned scripts and stored as JSON, and an automated pipeline checks the artifact on every change (Table~\ref{tab:devops}).
+
+\paragraph{Experiments} Six scripts in \texttt{experiments/} cover the audit, clean results with confidence intervals, attacks, the registered-domain check, the external set and BERT. They share one module for data loading, splitting and statistics, and write \texttt{results/*.json}; a report script turns these files into the tables of this paper and into the data of the web application.
+
+\paragraph{Shared attack code and cross-language parity} The attack operators are defined once in Python (\texttt{ml/attacks.py}) and used by every experiment. The web demonstrator's REST API is written in PHP; it re-implements URL normalisation, character $n$-gram TF-IDF, Logistic Regression inference and the seeded attack operators, including a port of CPython's Mersenne Twister so that a given seed yields the same mutation. A parity test suite compares the PHP implementation with fixtures generated by the Python reference: predicted probabilities agree to within $10^{-9}$ and all 380 fixture mutations are identical.
+
+\paragraph{Continuous integration} Independent GitHub Actions workflows test the PHP API (PHPUnit), the Angular interface, and the research code; the research workflow downloads PhiUSIIL and fails if any headline number drifts from the stored results. An end-to-end workflow builds the multi-stage Docker images \citep{merkel2014docker}, starts the stack with Docker Compose, calls the API through the web server's reverse proxy, and runs an Ansible playbook twice against the running containers to verify that the configuration is idempotent.
+
+\paragraph{Deployment} An Ansible playbook prepares an Ubuntu AWS EC2 instance (Docker Engine, the Compose plugin, swap), builds and starts the stack and checks the API health endpoint, so reviewers can use the models and the attack playground at a public address.
+
+\begin{table}[t]
+\centering
+\caption{Research artifact and automated checks.}
+\label{tab:devops}
+\small
+\begin{tabular}{p{0.27\linewidth}p{0.66\linewidth}}
+\toprule
+Component & Role \\
+\midrule
+\texttt{experiments/}, \texttt{results/} & Scripts and JSON results behind every table \\
+\texttt{ml/} & Training, shared URL and attack code, model export to PHP \\
+\texttt{backend/} (PHP 8.3) & REST API: \texttt{/health}, \texttt{/predict}, \texttt{/attack}; PHPUnit and parity tests \\
+\texttt{frontend/} (Angular) & URL check, attack playground, research results \\
+Docker, Compose & Multi-stage images; one-command start of the stack \\
+GitHub Actions & Backend, frontend, research and end-to-end workflows \\
+Ansible, AWS EC2 & Host provisioning, deployment, container monitoring tools \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%% ---------------------------------------------------------------------------
+\section{Limitations}
+\label{sec:limitations}
+
+The host-only view discards path information, so its results are a lower bound. The hard-phishing subset is small ($n=145$), and so is the external phishing sample ($n=300$). For identity-altering attacks the correct label of a mutated benign URL is not well defined; we therefore interpret benign predictions as acceptance of lookalike domains. The attack operators are our implementation of the base paper's description. The per-class analysis with confidence intervals and multiple seeds covers Logistic Regression; XGBoost and BERT were evaluated with the same scripts on one seed.
+
+%% ---------------------------------------------------------------------------
+\section{Conclusion}
+\label{sec:conclusion}
+
+Near-perfect accuracy and dramatic robustness failures on PhiUSIIL are two consequences of one dataset artifact: a benign class made of a single URL template. A one-line rule matches the published Logistic Regression model, template mimicry defeats it, and a template-neutral model gives a more realistic estimate of the URL-only signal. We hope the released scripts, results and automated pipeline make these checks easy to repeat on other phishing benchmarks.
+
+%% ---------------------------------------------------------------------------
+\section*{Data and code availability}
+PhiUSIIL is available from the UCI Machine Learning Repository under CC BY 4.0 \citep{phiusiil_uci}. Code, results and the deployment pipeline are available at \url{<repository-url>}.
+
+\section*{CRediT authorship contribution statement}
+\textbf{Mutwassim Haider:} Conceptualization, Methodology, Software, Formal analysis, Writing -- original draft. \textbf{Ali Javid Peerzada:} Supervision, Writing -- review \& editing.
+
+\section*{Declaration of competing interest}
+The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+\section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
+%% Authors: confirm and complete this statement before submission.
+During the preparation of this work the authors used an AI assistant to help draft the manuscript text and the software pipeline. After using this tool, the authors reviewed and edited the content as needed and take full responsibility for the content of the published article.
+
+\section*{Acknowledgements}
+The benign-template pattern in PhiUSIIL was first noted in independent public code audits; our work verifies and quantifies it and examines its effect on published robustness results. We thank the authors of the base paper and of PhiUSIIL for making their work publicly available.
+
+\bibliographystyle{elsarticle-harv}
+\bibliography{references}
+
+\end{document}

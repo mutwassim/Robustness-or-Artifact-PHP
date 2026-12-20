@@ -1,0 +1,150 @@
+<div class="site">
+  <header class="topbar">
+    <a class="wordmark" href="#" (click)="$event.preventDefault(); tab.set('check')">Robustness or Artifact?</a>
+    <nav class="nav" aria-label="Sections">
+      @for (t of tabs; track t.id) {
+        <button type="button" [class.active]="tab() === t.id"
+                [attr.aria-current]="tab() === t.id ? 'page' : null"
+                (click)="tab.set(t.id)">{{ t.label }}</button>
+      }
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <h1 id="hero-title" class="hero-title">
+        Rewrite a phishing link to look like a homepage, and the detector lets it through.
+      </h1>
+      <p class="hero-lede">
+        We re-examined a 2026 study of phishing URL detectors on the PhiUSIIL dataset. Every safe URL in
+        that dataset is a bare <span class="url-inline">https://www.</span> homepage, and the models learned
+        that pattern instead of phishing.
+      </p>
+
+      @for (run of [heroRun()]; track run) {
+        <figure class="specimen" aria-label="The phishing URL http://login-apple.com/verify rewritten as https://www.login-apple.com. The model reproduced from the paper changes its verdict from phishing to legitimate; the template-neutral model still says phishing.">
+          <div class="spec-url" aria-hidden="true">
+            <span>http</span><span class="ins ins-s">s</span><span>://</span><span class="ins ins-www">www.</span><span>login-apple.com</span><span class="del">/verify</span>
+          </div>
+          <div class="spec-verdicts">
+            <div class="sv">
+              <span class="sv-model">Model reproduced from the paper</span>
+              <span class="sv-flip">
+                <span class="sv-word is-phish sv-before">Phishing <small>100%</small></span>
+                <span class="sv-word is-safe sv-after">Legitimate <small>3.9% phishing</small></span>
+              </span>
+            </div>
+            <div class="sv">
+              <span class="sv-model">Template-neutral model</span>
+              <span class="sv-word is-phish">Phishing <small>92.2%</small></span>
+            </div>
+          </div>
+        </figure>
+      }
+
+      <div class="hero-foot">
+        @if (templateEvasion().length) {
+          <p class="hero-caption">
+            Across the {{ testPhishingN()?.toLocaleString() }} phishing URLs in the test set, the same rewrite gets
+            @for (e of templateEvasion(); track e.model; let i = $index, n = $count) {
+              <span>{{ i === 0 ? '' : (i === n - 1 ? ' and ' : ', ') }}<strong>{{ pct(e.evaded) }}</strong> past {{ modelLabel(e.model) }}</span>
+            }.
+          </p>
+        }
+        <button type="button" class="text-button" (click)="replayHero()">Replay the rewrite</button>
+      </div>
+    </section>
+
+    @if (deployedStatic) {
+      <p class="static-note" role="note">
+        You are viewing the public copy. Findings work here; checking and attacking URLs needs the model
+        server, so run the project with Docker Compose.
+      </p>
+    }
+
+    @if (tab() === 'check') {
+      <section class="panel" aria-labelledby="check-title">
+        <div class="panel-intro">
+          <h2 id="check-title" class="panel-title">Check a URL</h2>
+          <p>Both models from the paper read the same URL. When they disagree, the template is usually why.</p>
+        </div>
+
+        <form class="check-form" (ngSubmit)="submit()" [attr.aria-busy]="loading()">
+          @for (field of fields; track field.name) {
+            <label class="url-field" [for]="field.name">
+              <span class="field-label">{{ field.label }}</span>
+              <input
+                class="url-input"
+                [id]="field.name"
+                [name]="field.name"
+                type="text"
+                inputmode="url"
+                autocomplete="off"
+                spellcheck="false"
+                [placeholder]="field.placeholder ?? ''"
+                [attr.maxlength]="field.maxLength ?? null"
+                [required]="field.required"
+                [(ngModel)]="values[field.name]" />
+            </label>
+          }
+          <div class="form-row">
+            <button type="submit" class="button" [disabled]="loading() || deployedStatic">
+              {{ loading() ? 'Checking…' : 'Check URL' }}
+            </button>
+            @for (ex of examples; track ex.url) {
+              <button type="button" class="text-button" (click)="useExample(ex.url)">{{ ex.label }}</button>
+            }
+          </div>
+        </form>
+
+        @if (error()) {
+          <p class="alert" role="alert">{{ error() }}</p>
+        }
+
+        @if (result(); as r) {
+          <div class="verdicts" aria-live="polite">
+            @for (key of modelKeys(r); track key) {
+              <div class="verdict" [class.is-phish]="r.models![key].is_phishing" [class.is-safe]="!r.models![key].is_phishing">
+                <span class="verdict-model">{{ modelName(key) }}</span>
+                <span class="verdict-word">{{ r.models![key].prediction }}</span>
+                <span class="meter" role="meter" aria-label="Phishing probability" aria-valuemin="0" aria-valuemax="100"
+                      [attr.aria-valuenow]="(r.models![key].phishing_probability * 100).toFixed(1)">
+                  <span class="meter-fill" [style.width.%]="r.models![key].phishing_probability * 100"></span>
+                  <span class="meter-mid" aria-hidden="true"></span>
+                </span>
+                <span class="verdict-prob">{{ (r.models![key].phishing_probability * 100).toFixed(1) }}% phishing probability</span>
+              </div>
+            }
+            @if (!r.models) {
+              <div class="verdict" [class.is-phish]="r.is_phishing" [class.is-safe]="!r.is_phishing">
+                <span class="verdict-model">Model reproduced from the paper</span>
+                <span class="verdict-word">{{ r.prediction }}</span>
+                <span class="verdict-prob">{{ (r.phishing_probability * 100).toFixed(1) }}% phishing probability</span>
+              </div>
+            }
+          </div>
+          <details class="raw">
+            <summary>Raw output</summary>
+            <p>Probabilities from the reproduced model, legitimate then phishing: {{ r.probabilities.join(', ') }}</p>
+          </details>
+        }
+      </section>
+    }
+
+    @if (tab() === 'attack') {
+      <app-attack-playground [disabled]="deployedStatic" />
+    }
+
+    @if (tab() === 'results') {
+      <app-research-results />
+    }
+  </main>
+
+  <footer class="footer">
+    <p>
+      A research prototype by Mutwassim Haider, Air University Islamabad, supervised by Sir Ali Javid Peerzada.
+      The models rely on URL patterns from one dataset; do not use them to make real security decisions.
+    </p>
+    <a href="https://github.com/mutwassim/Robustness-or-Artifact">Source, data and experiments on GitHub</a>
+  </footer>
+</div>

@@ -1,0 +1,87 @@
+# Prepare an Ubuntu EC2 instance and run the full stack on it.
+#
+# On the instance (default inventory, local connection):
+#   ansible-playbook -i ansible/inventory.ini ansible/deploy_ec2.yml
+# From your machine over SSH (edit the [ec2] line in inventory.ini first):
+#   ansible-playbook -i ansible/inventory.ini ansible/deploy_ec2.yml -e repo_url=https://github.com/<you>/<repo>.git
+#
+# Then: ansible-playbook -i ansible/inventory.ini ansible/install_monitoring.yml
+- name: Deploy the phishing detector stack to EC2
+  hosts: ec2
+  become: true
+  vars:
+    # Local run: use the checkout this playbook is in. Remote run: clone repo_url.
+    repo_url: ""
+    repo_version: main
+    app_dir: "{{ (playbook_dir ~ '/..') | realpath if repo_url == '' else '/opt/robustness-or-artifact' }}"
+    app_user: ubuntu
+    frontend_port: 80          # public web port (open it in the security group)
+    backend_port: 8080         # optional direct API port (keep it closed publicly)
+    swap_size_mb: 2048         # t2/t3.micro have 1 GB RAM; the Angular build needs more
+    cors_origins: http://localhost   # only for direct API calls; the web app uses the /api proxy
+
+  tasks:
+    - name: Base packages, Docker Engine and the Compose plugin
+      ansible.builtin.apt:
+        name: [docker.io, docker-compose-v2, git, curl]
+        state: present
+        update_cache: true
+        cache_valid_time: 3600
+
+    - name: Docker starts on boot
+      ansible.builtin.service:
+        name: docker
+        state: started
+        enabled: true
+
+    - name: "{{ app_user }} can use Docker without sudo"
+      ansible.builtin.user:
+        name: "{{ app_user }}"
+        groups: docker
+        append: true
+
+    - name: Swap file (small instances run out of memory while building)
+      ansible.builtin.shell: |
+        fallocate -l {{ swap_size_mb }}M /swapfile && chmod 600 /swapfile && mkswap /swapfile && swapon /swapfile
+      args:
+        creates: /swapfile
+
+    - name: Swap is enabled after reboot
+      ansible.builtin.lineinfile:
+        path: /etc/fstab
+        line: /swapfile none swap sw 0 0
+
+    - name: Get the source code
+      ansible.builtin.git:
+        repo: "{{ repo_url }}"
+        dest: "{{ app_dir }}"
+        version: "{{ repo_version }}"
+      when: repo_url != ''
+
+    - name: Environment file for docker compose
+      ansible.builtin.copy:
+        dest: "{{ app_dir }}/.env"
+        mode: "0644"
+        content: |
+          FRONTEND_PORT={{ frontend_port }}
+          BACKEND_PORT={{ backend_port }}
+          CORS_ALLOWED_ORIGINS={{ cors_origins }}
+
+    - name: Build and start the containers
+      community.docker.docker_compose_v2:
+        project_src: "{{ app_dir }}"
+        build: always
+        state: present
+
+    - name: API answers through the Nginx proxy
+      ansible.builtin.uri:
+        url: "http://localhost:{{ frontend_port }}/api/health"
+        return_content: true
+      register: health
+      retries: 20
+      delay: 6
+      until: health.status == 200
+
+    - name: Public URL
+      ansible.builtin.debug:
+        msg: "Stack is up: {{ health.json.models | join(' + ') }} models on {{ health.json.runtime }}. Open http://<EC2 public IP or DNS>/"

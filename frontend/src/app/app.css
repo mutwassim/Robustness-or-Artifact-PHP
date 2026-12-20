@@ -1,0 +1,2 @@
+/* All styles live in src/styles.css (global) so the root and child components
+   share one design system without Angular's per-component CSS budget. */

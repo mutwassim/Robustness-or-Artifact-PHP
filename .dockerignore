@@ -1,0 +1,11 @@
+# Build context for backend/Dockerfile is the repository root. Send only what
+# the image needs (allow-list), never the dataset, venv, node_modules or .git.
+*
+!backend/src/
+!backend/public/
+!backend/docker/
+!ml/requirements.txt
+!ml/url_utils.py
+!ml/attacks.py
+!ml/export_model.py
+!ml/models/

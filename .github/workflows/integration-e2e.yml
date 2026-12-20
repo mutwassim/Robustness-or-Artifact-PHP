@@ -1,0 +1,66 @@
+name: Integration E2E (quality gate)
+# Runs on every push and pull request, whatever changed: the full stack must
+# build, start and answer through the Nginx proxy, and the Ansible monitoring
+# playbook must be idempotent against the running containers.
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  e2e:
+    name: Docker Compose stack + Ansible
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Create .env from the example
+        run: cp .env.example .env
+
+      - name: Build images (multi-stage)
+        run: docker compose build
+
+      - name: Start the stack
+        run: docker compose up -d --wait
+
+      - name: Smoke test through the frontend proxy
+        run: |
+          curl --fail --silent http://localhost:4200/ | grep -q "<app-root"
+          curl --fail --silent http://localhost:4200/api/health | grep -q '"runtime":"php'
+          curl --fail --silent -X POST -H "Content-Type: application/json" \
+            -d '{"URL":"http://login-apple.com/verify"}' \
+            http://localhost:4200/api/predict | grep -q '"prediction":"Phishing"'
+          curl --fail --silent -X POST -H "Content-Type: application/json" \
+            -d '{"URL":"http://login-apple.com/verify","family":"template"}' \
+            http://localhost:4200/api/attack | grep -q '"URL":"https://www.login-apple.com"'
+          curl --fail --silent http://localhost:4200/results.json | grep -q '"attacks"'
+
+      - name: REST API and CORS called directly
+        run: |
+          test "$(curl -s -o /dev/null -w '%{http_code}' -X POST -H 'Content-Type: application/json' \
+            -d 'not-json' http://localhost:8080/predict)" = 400
+          curl --fail --silent -i -X OPTIONS -H 'Origin: http://localhost:4200' \
+            -H 'Access-Control-Request-Method: POST' http://localhost:8080/predict \
+            | grep -qi '^access-control-allow-origin: http://localhost:4200'
+
+      - name: Install Ansible (includes the community.docker collection)
+        run: pipx install --include-deps ansible
+
+      - name: Ansible - install monitoring tools in the containers
+        run: ansible-playbook -i ansible/inventory.ini ansible/install_monitoring.yml
+
+      - name: Ansible - second run must change nothing (idempotency)
+        run: |
+          ansible-playbook -i ansible/inventory.ini ansible/install_monitoring.yml | tee second-run.log
+          if grep -E 'changed=[1-9]|failed=[1-9]|unreachable=[1-9]' second-run.log; then
+            echo "Playbook is not idempotent"; exit 1
+          fi
+
+      - name: Show logs on failure
+        if: failure()
+        run: docker compose logs
+
+      - name: Stop the stack
+        if: always()
+        run: docker compose down

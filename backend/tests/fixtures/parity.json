@@ -1,0 +1,2910 @@
+{
+ "predictions": [
+  {
+   "URL": "https://www.southbankmosaics.com",
+   "normalized": "https://www.southbankmosaics.com",
+   "host_view": "southbankmosaics.com",
+   "original": 0.033294087966025177,
+   "host_only": 0.18713979295077046
+  },
+  {
+   "URL": "http://login-apple.com/verify",
+   "normalized": "http://login-apple.com/verify",
+   "host_view": "login-apple.com",
+   "original": 0.9999978395625472,
+   "host_only": 0.9222626252378638
+  },
+  {
+   "URL": "https://www.login-apple.com",
+   "normalized": "https://www.login-apple.com",
+   "host_view": "login-apple.com",
+   "original": 0.038645021346830254,
+   "host_only": 0.9222626252378638
+  },
+  {
+   "URL": "https://www.google.com/",
+   "normalized": "https://www.google.com/",
+   "host_view": "google.com",
+   "original": 0.01889611079982968,
+   "host_only": 0.9492010629235922
+  },
+  {
+   "URL": "  HTTPS://WWW.Example.COM/Path?Q=1#Frag  ",
+   "normalized": "https://www.example.com/Path?Q=1#Frag",
+   "host_view": "example.com",
+   "original": 0.4411124633419283,
+   "host_only": 0.17824052145452765
+  },
+  {
+   "URL": "paypal.com.secure-login.verify-account.xyz/signin?user=a",
+   "normalized": "http://paypal.com.secure-login.verify-account.xyz/signin?user=a",
+   "host_view": "paypal.com.secure-login.verify-account.xyz",
+   "original": 0.9998926214338208,
+   "host_only": 0.998327247534367
+  },
+  {
+   "URL": "http://user:pass@Example.com:8080/a/b",
+   "normalized": "http://example.com:8080/a/b",
+   "host_view": "example.com",
+   "original": 0.9998070438482575,
+   "host_only": 0.17824052145452765
+  },
+  {
+   "URL": "http://example.com:0/x",
+   "normalized": "http://example.com/x",
+   "host_view": "example.com",
+   "original": 0.999997010306532,
+   "host_only": 0.17824052145452765
+  },
+  {
+   "URL": "http://example.com:99999/x",
+   "normalized": "http://example.com:99999/x",
+   "host_view": "example.com",
+   "original": 0.9998421699724986,
+   "host_only": 0.17824052145452765
+  },
+  {
+   "URL": "www.bücher.de/katalog",
+   "normalized": "http://www.xn--bcher-kva.de/katalog",
+   "host_view": "xn--bcher-kva.de",
+   "original": 0.9948413707865935,
+   "host_only": 0.596253225368305
+  },
+  {
+   "URL": "https://xn--pple-43d.com/login",
+   "normalized": "https://xn--pple-43d.com/login",
+   "host_view": "xn--pple-43d.com",
+   "original": 0.9947927903648357,
+   "host_only": 0.8607654688131118
+  },
+  {
+   "URL": "http://192.168.0.1/admin/login.php",
+   "normalized": "http://192.168.0.1/admin/login.php",
+   "host_view": "192.168.0.1",
+   "original": 0.9999762061354925,
+   "host_only": 0.8671383253394764
+  },
+  {
+   "URL": "http://[2001:db8::1]:8443/path",
+   "normalized": "http://2001:db8::1:8443/path",
+   "host_view": "2001",
+   "original": 0.9999180619510005,
+   "host_only": 0.686392383304962
+  },
+  {
+   "URL": "https://ｅｘａｍｐｌｅ．ｃｏｍ／ｌｏｇｉｎ",
+   "normalized": "https://example.com/login",
+   "host_view": "example.com",
+   "original": 0.9977450043645111,
+   "host_only": 0.17824052145452765
+  },
+  {
+   "URL": "http://exa\tmple.com/a\nb",
+   "normalized": "http://example.com/ab",
+   "host_view": "example.com",
+   "original": 0.9999970003193945,
+   "host_only": 0.17824052145452765
+  },
+  {
+   "URL": "ftp://files.example.org/pub/file.zip",
+   "normalized": "ftp://files.example.org/pub/file.zip",
+   "host_view": "files.example.org",
+   "original": 0.9991460485449064,
+   "host_only": 0.15931519298515134
+  },
+  {
+   "URL": "https://secure.bankofamerica.com.account-update.info/",
+   "normalized": "https://secure.bankofamerica.com.account-update.info/",
+   "host_view": "secure.bankofamerica.com.account-update.info",
+   "original": 0.9648113501869228,
+   "host_only": 0.89455971593498
+  },
+  {
+   "URL": "https://www.amazon.co.uk/gp/your-account",
+   "normalized": "https://www.amazon.co.uk/gp/your-account",
+   "host_view": "amazon.co.uk",
+   "original": 0.2799145133169315,
+   "host_only": 0.2041932483159755
+  },
+  {
+   "URL": "http://bit.ly/3xYz12",
+   "normalized": "http://bit.ly/3xYz12",
+   "host_view": "bit.ly",
+   "original": 0.9999906814993963,
+   "host_only": 0.9803751933314668
+  },
+  {
+   "URL": "https://docs.google.com/forms/d/e/1FAIpQLSf/viewform",
+   "normalized": "https://docs.google.com/forms/d/e/1FAIpQLSf/viewform",
+   "host_view": "docs.google.com",
+   "original": 0.9955393292687102,
+   "host_only": 0.9899708768061681
+  },
+  {
+   "URL": "https://www.a.www.example.com/x?y=1",
+   "normalized": "https://www.a.www.example.com/x?y=1",
+   "host_view": "a.example.com",
+   "original": 0.1615639811053604,
+   "host_only": 0.16943965692485558
+  },
+  {
+   "URL": "mailto:someone@example.com",
+   "normalized": "http://example.com",
+   "host_view": "example.com",
+   "original": 0.9999713774626646,
+   "host_only": 0.17824052145452765
+  },
+  {
+   "URL": "http://example..com/",
+   "normalized": "http://example..com/",
+   "host_view": "example..com",
+   "original": 0.9999991946265852,
+   "host_only": 0.2568134285246157
+  },
+  {
+   "URL": "https://www.ebay.com/itm/123456789?hash=item1c%20space",
+   "normalized": "https://www.ebay.com/itm/123456789?hash=item1c%20space",
+   "host_view": "ebay.com",
+   "original": 0.7298026036332635,
+   "host_only": 0.20165634003071045
+  },
+  {
+   "URL": "https://münchen.de/straße",
+   "normalized": "https://xn--mnchen-3ya.de/straße",
+   "host_view": "xn--mnchen-3ya.de",
+   "original": 0.8761032360516305,
+   "host_only": 0.7082742858825632
+  },
+  {
+   "URL": "http://xn--80ak6aa92e.com",
+   "normalized": "http://xn--80ak6aa92e.com",
+   "host_view": "xn--80ak6aa92e.com",
+   "original": 0.9996789585770959,
+   "host_only": 0.7713951909395682
+  },
+  {
+   "URL": "https://www.wikipedia.org/wiki/Phishing  extra   spaces",
+   "normalized": "https://www.wikipedia.org/wiki/Phishing  extra   spaces",
+   "host_view": "wikipedia.org",
+   "original": 0.12370645725873326,
+   "host_only": 0.05157920656613021
+  },
+  {
+   "URL": "a",
+   "normalized": "http://a",
+   "host_view": "a",
+   "original": 0.9999999999956601,
+   "host_only": 0.4995099897833873
+  }
+ ],
+ "attacks": [
+  {
+   "URL": "https://www.southbankmosaics.com",
+   "family": "subdomain",
+   "depth": 1,
+   "seed": 1337,
+   "mutated": "https://account.www.southbankmosaics.com"
+  },
+  {
+   "URL": "https://www.southbankmosaics.com",
+   "family": "subdomain",
+   "depth": 1,
+   "seed": 7,
+   "mutated": "https://account.www.southbankmosaics.com"
+  },
+  {
+   "URL": "https://www.southbankmosaics.com",
+   "family": "subdomain",
+   "depth": 1,
+   "seed": 0,
+   "mutated": "https://billing.www.southbankmosaics.com"
+  },
+  {
+   "URL": "https://www.southbankmosaics.com",
+   "family": "subdomain",
+   "depth": 1,
+   "seed": 1099511627781,
+   "mutated": "https://auth.www.southbankmosaics.com"
+  },
+  {
+   "URL": "https://www.southbankmosaics.com",
+   "family": "subdomain",
+   "depth": 2,
+   "seed": 1337,
+   "mutated": "https://account.auth.www.southbankmosaics.com"
+  },
+  {
+   "URL": "https://www.southbankmosaics.com",
+   "family": "subdomain",
+   "depth": 2,
+   "seed": 7,
+   "mutated": "https://account.login.www.southbankmosaics.com"
+  },
+  {
+   "URL": "https://www.southbankmosaics.com",
+   "family": "subdomain",
+   "depth": 2,
+   "seed": 0,
+   "mutated": "https://billing.support.www.southbankmosaics.com"
+  },
+  {
+   "URL": "https://www.southbankmosaics.com",
+   "family": "subdomain",
+   "depth": 2,
+   "seed": 1099511627781,
+   "mutated": "https://auth.account.www.southbankmosaics.com"
+  },
+  {
+   "URL": "https://www.southbankmosaics.com",
+   "family": "subdomain",
+   "depth": 3,
+   "seed": 1337,
+   "mutated": "https://account.auth.billing.www.southbankmosaics.com"
+  },
+  {
+   "URL": "https://www.southbankmosaics.com",
+   "family": "subdomain",
+   "depth": 3,
+   "seed": 7,
+   "mutated": "https://account.login.update.www.southbankmosaics.com"
+  },
+  {
+   "URL": "https://www.southbankmosaics.com",
+   "family": "subdomain",
+   "depth": 3,
+   "seed": 0,
+   "mutated": "https://billing.support.update.www.southbankmosaics.com"
+  },
+  {
+   "URL": "https://www.southbankmosaics.com",
+   "family": "subdomain",
+   "depth": 3,
+   "seed": 1099511627781,
+   "mutated": "https://auth.account.secure.www.southbankmosaics.com"
+  },
+  {
+   "URL": "https://www.southbankmosaics.com",
+   "family": "typo",
+   "depth": 1,
+   "seed": 1337,
+   "mutated": "https://www.southbankmmosaics.com"
+  },
+  {
+   "URL": "https://www.southbankmosaics.com",
+   "family": "typo",
+   "depth": 1,
+   "seed": 7,
+   "mutated": "https://www.southabnkmosaics.com"
+  },
+  {
+   "URL": "https://www.southbankmosaics.com",
+   "family": "typo",
+   "depth": 1,
+   "seed": 0,
+   "mutated": "https://www.southbankmosacs.com"
+  },
+  {
+   "URL": "https://www.southbankmosaics.com",
+   "family": "typo",
+   "depth": 1,
+   "seed": 1099511627781,
+   "mutated": "https://www.southbankkmosaics.com"
+  },
+  {
+   "URL": "https://www.southbankmosaics.com",
+   "family": "typo",
+   "depth": 2,
+   "seed": 1337,
+   "mutated": "https://www.southbankmmoosaics.com"
+  },
+  {
+   "URL": "https://www.southbankmosaics.com",
+   "family": "typo",
+   "depth": 2,
+   "seed": 7,
+   "mutated": "https://www.southabbnkmosaics.com"
+  },
+  {
+   "URL": "https://www.southbankmosaics.com",
+   "family": "typo",
+   "depth": 2,
+   "seed": 0,
+   "mutated": "https://www.southbankmoscs.com"
+  },
+  {
+   "URL": "https://www.southbankmosaics.com",
+   "family": "typo",
+   "depth": 2,
+   "seed": 1099511627781,
+   "mutated": "https://www.southbankkkmosaics.com"
+  },
+  {
+   "URL": "https://www.southbankmosaics.com",
+   "family": "typo",
+   "depth": 3,
+   "seed": 1337,
+   "mutated": "https://www.southankmmoosaics.com"
+  },
+  {
+   "URL": "https://www.southbankmosaics.com",
+   "family": "typo",
+   "depth": 3,
+   "seed": 7,
+   "mutated": "https://www.suothabbnkmosaics.com"
+  },
+  {
+   "URL": "https://www.southbankmosaics.com",
+   "family": "typo",
+   "depth": 3,
+   "seed": 0,
+   "mutated": "https://www.outhbankmoscs.com"
+  },
+  {
+   "URL": "https://www.southbankmosaics.com",
+   "family": "typo",
+   "depth": 3,
+   "seed": 1099511627781,
+   "mutated": "https://www.ssouthbankkkmosaics.com"
+  },
+  {
+   "URL": "https://www.southbankmosaics.com",
+   "family": "tldswap",
+   "depth": 1,
+   "seed": 1337,
+   "mutated": "https://www.southbankmosaics.co"
+  },
+  {
+   "URL": "https://www.southbankmosaics.com",
+   "family": "tldswap",
+   "depth": 1,
+   "seed": 7,
+   "mutated": "https://www.southbankmosaics.org"
+  },
+  {
+   "URL": "https://www.southbankmosaics.com",
+   "family": "tldswap",
+   "depth": 1,
+   "seed": 0,
+   "mutated": "https://www.southbankmosaics.org"
+  },
+  {
+   "URL": "https://www.southbankmosaics.com",
+   "family": "tldswap",
+   "depth": 1,
+   "seed": 1099511627781,
+   "mutated": "https://www.southbankmosaics.co"
+  },
+  {
+   "URL": "https://www.southbankmosaics.com",
+   "family": "tldswap",
+   "depth": 2,
+   "seed": 1337,
+   "mutated": "https://www.southbankmosaics.biz"
+  },
+  {
+   "URL": "https://www.southbankmosaics.com",
+   "family": "tldswap",
+   "depth": 2,
+   "seed": 7,
+   "mutated": "https://www.southbankmosaics.biz"
+  },
+  {
+   "URL": "https://www.southbankmosaics.com",
+   "family": "tldswap",
+   "depth": 2,
+   "seed": 0,
+   "mutated": "https://www.southbankmosaics.site"
+  },
+  {
+   "URL": "https://www.southbankmosaics.com",
+   "family": "tldswap",
+   "depth": 2,
+   "seed": 1099511627781,
+   "mutated": "https://www.southbankmosaics.biz"
+  },
+  {
+   "URL": "https://www.southbankmosaics.com",
+   "family": "tldswap",
+   "depth": 3,
+   "seed": 1337,
+   "mutated": "https://www.southbankmosaics.top"
+  },
+  {
+   "URL": "https://www.southbankmosaics.com",
+   "family": "tldswap",
+   "depth": 3,
+   "seed": 7,
+   "mutated": "https://www.southbankmosaics.top"
+  },
+  {
+   "URL": "https://www.southbankmosaics.com",
+   "family": "tldswap",
+   "depth": 3,
+   "seed": 0,
+   "mutated": "https://www.southbankmosaics.xyz"
+  },
+  {
+   "URL": "https://www.southbankmosaics.com",
+   "family": "tldswap",
+   "depth": 3,
+   "seed": 1099511627781,
+   "mutated": "https://www.southbankmosaics.top"
+  },
+  {
+   "URL": "https://www.southbankmosaics.com",
+   "family": "homoglyph",
+   "depth": 1,
+   "seed": 1337,
+   "mutated": "https://www.xn--southbankmosaic-52m.com"
+  },
+  {
+   "URL": "https://www.southbankmosaics.com",
+   "family": "homoglyph",
+   "depth": 1,
+   "seed": 7,
+   "mutated": "https://www.xn--southbankmosics-5lm.com"
+  },
+  {
+   "URL": "https://www.southbankmosaics.com",
+   "family": "homoglyph",
+   "depth": 1,
+   "seed": 0,
+   "mutated": "https://www.xn--southbankmosacs-k3m.com"
+  },
+  {
+   "URL": "https://www.southbankmosaics.com",
+   "family": "homoglyph",
+   "depth": 1,
+   "seed": 1099511627781,
+   "mutated": "https://www.xn--southbankmosaic-52m.com"
+  },
+  {
+   "URL": "https://www.southbankmosaics.com",
+   "family": "homoglyph",
+   "depth": 2,
+   "seed": 1337,
+   "mutated": "https://www.xn--southbankmoic-61k08bd.com"
+  },
+  {
+   "URL": "https://www.southbankmosaics.com",
+   "family": "homoglyph",
+   "depth": 2,
+   "seed": 7,
+   "mutated": "https://www.xn--southbnkmsics-11ke6t.com"
+  },
+  {
+   "URL": "https://www.southbankmosaics.com",
+   "family": "homoglyph",
+   "depth": 2,
+   "seed": 0,
+   "mutated": "https://www.xn--outhbankmosac-ohlno.com"
+  },
+  {
+   "URL": "https://www.southbankmosaics.com",
+   "family": "homoglyph",
+   "depth": 2,
+   "seed": 1099511627781,
+   "mutated": "https://www.xn--southbankmoic-61k08bd.com"
+  },
+  {
+   "URL": "https://www.southbankmosaics.com",
+   "family": "homoglyph",
+   "depth": 3,
+   "seed": 1337,
+   "mutated": "https://www.xn--suthbankmoc-7ij3n5mco.com"
+  },
+  {
+   "URL": "https://www.southbankmosaics.com",
+   "family": "homoglyph",
+   "depth": 3,
+   "seed": 7,
+   "mutated": "https://www.xn--outhbnkmsic-2ije8qxmoa.com"
+  },
+  {
+   "URL": "https://www.southbankmosaics.com",
+   "family": "homoglyph",
+   "depth": 3,
+   "seed": 0,
+   "mutated": "https://www.xn--outhbnkmoac-2ij94bkaco.com"
+  },
+  {
+   "URL": "https://www.southbankmosaics.com",
+   "family": "homoglyph",
+   "depth": 3,
+   "seed": 1099511627781,
+   "mutated": "https://www.xn--outhbankmoi-7ij9ryjkad.com"
+  },
+  {
+   "URL": "https://www.southbankmosaics.com",
+   "family": "padding",
+   "depth": 1,
+   "seed": 1337,
+   "mutated": "https://www.southbankmosaics.com/trusted"
+  },
+  {
+   "URL": "https://www.southbankmosaics.com",
+   "family": "padding",
+   "depth": 1,
+   "seed": 7,
+   "mutated": "https://www.southbankmosaics.com/verified"
+  },
+  {
+   "URL": "https://www.southbankmosaics.com",
+   "family": "padding",
+   "depth": 1,
+   "seed": 0,
+   "mutated": "https://www.southbankmosaics.com/safe"
+  },
+  {
+   "URL": "https://www.southbankmosaics.com",
+   "family": "padding",
+   "depth": 1,
+   "seed": 1099511627781,
+   "mutated": "https://www.southbankmosaics.com/trusted"
+  },
+  {
+   "URL": "https://www.southbankmosaics.com",
+   "family": "padding",
+   "depth": 2,
+   "seed": 1337,
+   "mutated": "https://www.southbankmosaics.com/trusted-support"
+  },
+  {
+   "URL": "https://www.southbankmosaics.com",
+   "family": "padding",
+   "depth": 2,
+   "seed": 7,
+   "mutated": "https://www.southbankmosaics.com/verified-official"
+  },
+  {
+   "URL": "https://www.southbankmosaics.com",
+   "family": "padding",
+   "depth": 2,
+   "seed": 0,
+   "mutated": "https://www.southbankmosaics.com/safe-support"
+  },
+  {
+   "URL": "https://www.southbankmosaics.com",
+   "family": "padding",
+   "depth": 2,
+   "seed": 1099511627781,
+   "mutated": "https://www.southbankmosaics.com/trusted-support"
+  },
+  {
+   "URL": "https://www.southbankmosaics.com",
+   "family": "padding",
+   "depth": 3,
+   "seed": 1337,
+   "mutated": "https://www.southbankmosaics.com/trusted-support-verified"
+  },
+  {
+   "URL": "https://www.southbankmosaics.com",
+   "family": "padding",
+   "depth": 3,
+   "seed": 7,
+   "mutated": "https://www.southbankmosaics.com/verified-official-safe"
+  },
+  {
+   "URL": "https://www.southbankmosaics.com",
+   "family": "padding",
+   "depth": 3,
+   "seed": 0,
+   "mutated": "https://www.southbankmosaics.com/safe-support-secure"
+  },
+  {
+   "URL": "https://www.southbankmosaics.com",
+   "family": "padding",
+   "depth": 3,
+   "seed": 1099511627781,
+   "mutated": "https://www.southbankmosaics.com/trusted-support-verified"
+  },
+  {
+   "URL": "https://www.southbankmosaics.com",
+   "family": "path",
+   "depth": 1,
+   "seed": 1337,
+   "mutated": "https://www.southbankmosaics.com/update"
+  },
+  {
+   "URL": "https://www.southbankmosaics.com",
+   "family": "path",
+   "depth": 1,
+   "seed": 7,
+   "mutated": "https://www.southbankmosaics.com/account"
+  },
+  {
+   "URL": "https://www.southbankmosaics.com",
+   "family": "path",
+   "depth": 1,
+   "seed": 0,
+   "mutated": "https://www.southbankmosaics.com/verify"
+  },
+  {
+   "URL": "https://www.southbankmosaics.com",
+   "family": "path",
+   "depth": 1,
+   "seed": 1099511627781,
+   "mutated": "https://www.southbankmosaics.com/update"
+  },
+  {
+   "URL": "https://www.southbankmosaics.com",
+   "family": "path",
+   "depth": 2,
+   "seed": 1337,
+   "mutated": "https://www.southbankmosaics.com/update/webscr"
+  },
+  {
+   "URL": "https://www.southbankmosaics.com",
+   "family": "path",
+   "depth": 2,
+   "seed": 7,
+   "mutated": "https://www.southbankmosaics.com/account/signin"
+  },
+  {
+   "URL": "https://www.southbankmosaics.com",
+   "family": "path",
+   "depth": 2,
+   "seed": 0,
+   "mutated": "https://www.southbankmosaics.com/verify/webscr"
+  },
+  {
+   "URL": "https://www.southbankmosaics.com",
+   "family": "path",
+   "depth": 2,
+   "seed": 1099511627781,
+   "mutated": "https://www.southbankmosaics.com/update/webscr"
+  },
+  {
+   "URL": "https://www.southbankmosaics.com",
+   "family": "path",
+   "depth": 3,
+   "seed": 1337,
+   "mutated": "https://www.southbankmosaics.com/update/webscr/account"
+  },
+  {
+   "URL": "https://www.southbankmosaics.com",
+   "family": "path",
+   "depth": 3,
+   "seed": 7,
+   "mutated": "https://www.southbankmosaics.com/account/signin/verify"
+  },
+  {
+   "URL": "https://www.southbankmosaics.com",
+   "family": "path",
+   "depth": 3,
+   "seed": 0,
+   "mutated": "https://www.southbankmosaics.com/verify/webscr/login"
+  },
+  {
+   "URL": "https://www.southbankmosaics.com",
+   "family": "path",
+   "depth": 3,
+   "seed": 1099511627781,
+   "mutated": "https://www.southbankmosaics.com/update/webscr/account"
+  },
+  {
+   "URL": "https://www.southbankmosaics.com",
+   "family": "template",
+   "depth": 1,
+   "seed": 1337,
+   "mutated": "https://www.southbankmosaics.com"
+  },
+  {
+   "URL": "https://www.southbankmosaics.com",
+   "family": "template",
+   "depth": 1,
+   "seed": 7,
+   "mutated": "https://www.southbankmosaics.com"
+  },
+  {
+   "URL": "https://www.southbankmosaics.com",
+   "family": "template",
+   "depth": 1,
+   "seed": 0,
+   "mutated": "https://www.southbankmosaics.com"
+  },
+  {
+   "URL": "https://www.southbankmosaics.com",
+   "family": "template",
+   "depth": 1,
+   "seed": 1099511627781,
+   "mutated": "https://www.southbankmosaics.com"
+  },
+  {
+   "URL": "http://login-apple.com/verify",
+   "family": "subdomain",
+   "depth": 1,
+   "seed": 1337,
+   "mutated": "http://account.login-apple.com/verify"
+  },
+  {
+   "URL": "http://login-apple.com/verify",
+   "family": "subdomain",
+   "depth": 1,
+   "seed": 7,
+   "mutated": "http://account.login-apple.com/verify"
+  },
+  {
+   "URL": "http://login-apple.com/verify",
+   "family": "subdomain",
+   "depth": 1,
+   "seed": 0,
+   "mutated": "http://billing.login-apple.com/verify"
+  },
+  {
+   "URL": "http://login-apple.com/verify",
+   "family": "subdomain",
+   "depth": 1,
+   "seed": 1099511627781,
+   "mutated": "http://auth.login-apple.com/verify"
+  },
+  {
+   "URL": "http://login-apple.com/verify",
+   "family": "subdomain",
+   "depth": 2,
+   "seed": 1337,
+   "mutated": "http://account.auth.login-apple.com/verify"
+  },
+  {
+   "URL": "http://login-apple.com/verify",
+   "family": "subdomain",
+   "depth": 2,
+   "seed": 7,
+   "mutated": "http://account.login.login-apple.com/verify"
+  },
+  {
+   "URL": "http://login-apple.com/verify",
+   "family": "subdomain",
+   "depth": 2,
+   "seed": 0,
+   "mutated": "http://billing.support.login-apple.com/verify"
+  },
+  {
+   "URL": "http://login-apple.com/verify",
+   "family": "subdomain",
+   "depth": 2,
+   "seed": 1099511627781,
+   "mutated": "http://auth.account.login-apple.com/verify"
+  },
+  {
+   "URL": "http://login-apple.com/verify",
+   "family": "subdomain",
+   "depth": 3,
+   "seed": 1337,
+   "mutated": "http://account.auth.billing.login-apple.com/verify"
+  },
+  {
+   "URL": "http://login-apple.com/verify",
+   "family": "subdomain",
+   "depth": 3,
+   "seed": 7,
+   "mutated": "http://account.login.update.login-apple.com/verify"
+  },
+  {
+   "URL": "http://login-apple.com/verify",
+   "family": "subdomain",
+   "depth": 3,
+   "seed": 0,
+   "mutated": "http://billing.support.update.login-apple.com/verify"
+  },
+  {
+   "URL": "http://login-apple.com/verify",
+   "family": "subdomain",
+   "depth": 3,
+   "seed": 1099511627781,
+   "mutated": "http://auth.account.secure.login-apple.com/verify"
+  },
+  {
+   "URL": "http://login-apple.com/verify",
+   "family": "typo",
+   "depth": 1,
+   "seed": 1337,
+   "mutated": "http://login-applle.com/verify"
+  },
+  {
+   "URL": "http://login-apple.com/verify",
+   "family": "typo",
+   "depth": 1,
+   "seed": 7,
+   "mutated": "http://logina-pple.com/verify"
+  },
+  {
+   "URL": "http://login-apple.com/verify",
+   "family": "typo",
+   "depth": 1,
+   "seed": 0,
+   "mutated": "http://login-pple.com/verify"
+  },
+  {
+   "URL": "http://login-apple.com/verify",
+   "family": "typo",
+   "depth": 1,
+   "seed": 1099511627781,
+   "mutated": "http://login-appple.com/verify"
+  },
+  {
+   "URL": "http://login-apple.com/verify",
+   "family": "typo",
+   "depth": 2,
+   "seed": 1337,
+   "mutated": "http://login--applle.com/verify"
+  },
+  {
+   "URL": "http://login-apple.com/verify",
+   "family": "typo",
+   "depth": 2,
+   "seed": 7,
+   "mutated": "http://logina--pple.com/verify"
+  },
+  {
+   "URL": "http://login-apple.com/verify",
+   "family": "typo",
+   "depth": 2,
+   "seed": 0,
+   "mutated": "http://ogin-pple.com/verify"
+  },
+  {
+   "URL": "http://login-apple.com/verify",
+   "family": "typo",
+   "depth": 2,
+   "seed": 1099511627781,
+   "mutated": "http://loginn-appple.com/verify"
+  },
+  {
+   "URL": "http://login-apple.com/verify",
+   "family": "typo",
+   "depth": 3,
+   "seed": 1337,
+   "mutated": "http://login--appplle.com/verify"
+  },
+  {
+   "URL": "http://login-apple.com/verify",
+   "family": "typo",
+   "depth": 3,
+   "seed": 7,
+   "mutated": "http://olgina--pple.com/verify"
+  },
+  {
+   "URL": "http://login-apple.com/verify",
+   "family": "typo",
+   "depth": 3,
+   "seed": 0,
+   "mutated": "http://ogin-ppe.com/verify"
+  },
+  {
+   "URL": "http://login-apple.com/verify",
+   "family": "typo",
+   "depth": 3,
+   "seed": 1099511627781,
+   "mutated": "http://lloginn-appple.com/verify"
+  },
+  {
+   "URL": "http://login-apple.com/verify",
+   "family": "tldswap",
+   "depth": 1,
+   "seed": 1337,
+   "mutated": "http://login-apple.co/verify"
+  },
+  {
+   "URL": "http://login-apple.com/verify",
+   "family": "tldswap",
+   "depth": 1,
+   "seed": 7,
+   "mutated": "http://login-apple.org/verify"
+  },
+  {
+   "URL": "http://login-apple.com/verify",
+   "family": "tldswap",
+   "depth": 1,
+   "seed": 0,
+   "mutated": "http://login-apple.org/verify"
+  },
+  {
+   "URL": "http://login-apple.com/verify",
+   "family": "tldswap",
+   "depth": 1,
+   "seed": 1099511627781,
+   "mutated": "http://login-apple.co/verify"
+  },
+  {
+   "URL": "http://login-apple.com/verify",
+   "family": "tldswap",
+   "depth": 2,
+   "seed": 1337,
+   "mutated": "http://login-apple.biz/verify"
+  },
+  {
+   "URL": "http://login-apple.com/verify",
+   "family": "tldswap",
+   "depth": 2,
+   "seed": 7,
+   "mutated": "http://login-apple.biz/verify"
+  },
+  {
+   "URL": "http://login-apple.com/verify",
+   "family": "tldswap",
+   "depth": 2,
+   "seed": 0,
+   "mutated": "http://login-apple.site/verify"
+  },
+  {
+   "URL": "http://login-apple.com/verify",
+   "family": "tldswap",
+   "depth": 2,
+   "seed": 1099511627781,
+   "mutated": "http://login-apple.biz/verify"
+  },
+  {
+   "URL": "http://login-apple.com/verify",
+   "family": "tldswap",
+   "depth": 3,
+   "seed": 1337,
+   "mutated": "http://login-apple.top/verify"
+  },
+  {
+   "URL": "http://login-apple.com/verify",
+   "family": "tldswap",
+   "depth": 3,
+   "seed": 7,
+   "mutated": "http://login-apple.top/verify"
+  },
+  {
+   "URL": "http://login-apple.com/verify",
+   "family": "tldswap",
+   "depth": 3,
+   "seed": 0,
+   "mutated": "http://login-apple.xyz/verify"
+  },
+  {
+   "URL": "http://login-apple.com/verify",
+   "family": "tldswap",
+   "depth": 3,
+   "seed": 1099511627781,
+   "mutated": "http://login-apple.top/verify"
+  },
+  {
+   "URL": "http://login-apple.com/verify",
+   "family": "homoglyph",
+   "depth": 1,
+   "seed": 1337,
+   "mutated": "http://xn--login-aple-7vi.com/verify"
+  },
+  {
+   "URL": "http://login-apple.com/verify",
+   "family": "homoglyph",
+   "depth": 1,
+   "seed": 7,
+   "mutated": "http://xn--login-aple-7vi.com/verify"
+  },
+  {
+   "URL": "http://login-apple.com/verify",
+   "family": "homoglyph",
+   "depth": 1,
+   "seed": 0,
+   "mutated": "http://xn--login-appe-65j.com/verify"
+  },
+  {
+   "URL": "http://login-apple.com/verify",
+   "family": "homoglyph",
+   "depth": 1,
+   "seed": 1099511627781,
+   "mutated": "http://xn--login-aple-6vi.com/verify"
+  },
+  {
+   "URL": "http://login-apple.com/verify",
+   "family": "homoglyph",
+   "depth": 2,
+   "seed": 1337,
+   "mutated": "http://xn--login-ae-ccha78m.com/verify"
+  },
+  {
+   "URL": "http://login-apple.com/verify",
+   "family": "homoglyph",
+   "depth": 2,
+   "seed": 7,
+   "mutated": "http://xn--lgin-ple-56g9k2a.com/verify"
+  },
+  {
+   "URL": "http://login-apple.com/verify",
+   "family": "homoglyph",
+   "depth": 2,
+   "seed": 0,
+   "mutated": "http://xn--login-pp-66g6c25i.com/verify"
+  },
+  {
+   "URL": "http://login-apple.com/verify",
+   "family": "homoglyph",
+   "depth": 2,
+   "seed": 1099511627781,
+   "mutated": "http://xn--ogin-ale-bcha97m.com/verify"
+  },
+  {
+   "URL": "http://login-apple.com/verify",
+   "family": "homoglyph",
+   "depth": 3,
+   "seed": 1337,
+   "mutated": "http://xn--lgin-ae-9igxa78m.com/verify"
+  },
+  {
+   "URL": "http://login-apple.com/verify",
+   "family": "homoglyph",
+   "depth": 3,
+   "seed": 7,
+   "mutated": "http://xn--gin-ple-5fg5j0a97m.com/verify"
+  },
+  {
+   "URL": "http://login-apple.com/verify",
+   "family": "homoglyph",
+   "depth": 3,
+   "seed": 0,
+   "mutated": "http://xn--ogin-pp-6fg1c71iia.com/verify"
+  },
+  {
+   "URL": "http://login-apple.com/verify",
+   "family": "homoglyph",
+   "depth": 3,
+   "seed": 1099511627781,
+   "mutated": "http://xn--ogin-al-ehg1ha97m.com/verify"
+  },
+  {
+   "URL": "http://login-apple.com/verify",
+   "family": "padding",
+   "depth": 1,
+   "seed": 1337,
+   "mutated": "http://login-apple.com/verify/trusted"
+  },
+  {
+   "URL": "http://login-apple.com/verify",
+   "family": "padding",
+   "depth": 1,
+   "seed": 7,
+   "mutated": "http://login-apple.com/verify/verified"
+  },
+  {
+   "URL": "http://login-apple.com/verify",
+   "family": "padding",
+   "depth": 1,
+   "seed": 0,
+   "mutated": "http://login-apple.com/verify/safe"
+  },
+  {
+   "URL": "http://login-apple.com/verify",
+   "family": "padding",
+   "depth": 1,
+   "seed": 1099511627781,
+   "mutated": "http://login-apple.com/verify/trusted"
+  },
+  {
+   "URL": "http://login-apple.com/verify",
+   "family": "padding",
+   "depth": 2,
+   "seed": 1337,
+   "mutated": "http://login-apple.com/verify/trusted-support"
+  },
+  {
+   "URL": "http://login-apple.com/verify",
+   "family": "padding",
+   "depth": 2,
+   "seed": 7,
+   "mutated": "http://login-apple.com/verify/verified-official"
+  },
+  {
+   "URL": "http://login-apple.com/verify",
+   "family": "padding",
+   "depth": 2,
+   "seed": 0,
+   "mutated": "http://login-apple.com/verify/safe-support"
+  },
+  {
+   "URL": "http://login-apple.com/verify",
+   "family": "padding",
+   "depth": 2,
+   "seed": 1099511627781,
+   "mutated": "http://login-apple.com/verify/trusted-support"
+  },
+  {
+   "URL": "http://login-apple.com/verify",
+   "family": "padding",
+   "depth": 3,
+   "seed": 1337,
+   "mutated": "http://login-apple.com/verify/trusted-support-verified"
+  },
+  {
+   "URL": "http://login-apple.com/verify",
+   "family": "padding",
+   "depth": 3,
+   "seed": 7,
+   "mutated": "http://login-apple.com/verify/verified-official-safe"
+  },
+  {
+   "URL": "http://login-apple.com/verify",
+   "family": "padding",
+   "depth": 3,
+   "seed": 0,
+   "mutated": "http://login-apple.com/verify/safe-support-secure"
+  },
+  {
+   "URL": "http://login-apple.com/verify",
+   "family": "padding",
+   "depth": 3,
+   "seed": 1099511627781,
+   "mutated": "http://login-apple.com/verify/trusted-support-verified"
+  },
+  {
+   "URL": "http://login-apple.com/verify",
+   "family": "path",
+   "depth": 1,
+   "seed": 1337,
+   "mutated": "http://login-apple.com/verify/update"
+  },
+  {
+   "URL": "http://login-apple.com/verify",
+   "family": "path",
+   "depth": 1,
+   "seed": 7,
+   "mutated": "http://login-apple.com/verify/account"
+  },
+  {
+   "URL": "http://login-apple.com/verify",
+   "family": "path",
+   "depth": 1,
+   "seed": 0,
+   "mutated": "http://login-apple.com/verify/verify"
+  },
+  {
+   "URL": "http://login-apple.com/verify",
+   "family": "path",
+   "depth": 1,
+   "seed": 1099511627781,
+   "mutated": "http://login-apple.com/verify/update"
+  },
+  {
+   "URL": "http://login-apple.com/verify",
+   "family": "path",
+   "depth": 2,
+   "seed": 1337,
+   "mutated": "http://login-apple.com/verify/update/webscr"
+  },
+  {
+   "URL": "http://login-apple.com/verify",
+   "family": "path",
+   "depth": 2,
+   "seed": 7,
+   "mutated": "http://login-apple.com/verify/account/signin"
+  },
+  {
+   "URL": "http://login-apple.com/verify",
+   "family": "path",
+   "depth": 2,
+   "seed": 0,
+   "mutated": "http://login-apple.com/verify/verify/webscr"
+  },
+  {
+   "URL": "http://login-apple.com/verify",
+   "family": "path",
+   "depth": 2,
+   "seed": 1099511627781,
+   "mutated": "http://login-apple.com/verify/update/webscr"
+  },
+  {
+   "URL": "http://login-apple.com/verify",
+   "family": "path",
+   "depth": 3,
+   "seed": 1337,
+   "mutated": "http://login-apple.com/verify/update/webscr/account"
+  },
+  {
+   "URL": "http://login-apple.com/verify",
+   "family": "path",
+   "depth": 3,
+   "seed": 7,
+   "mutated": "http://login-apple.com/verify/account/signin/verify"
+  },
+  {
+   "URL": "http://login-apple.com/verify",
+   "family": "path",
+   "depth": 3,
+   "seed": 0,
+   "mutated": "http://login-apple.com/verify/verify/webscr/login"
+  },
+  {
+   "URL": "http://login-apple.com/verify",
+   "family": "path",
+   "depth": 3,
+   "seed": 1099511627781,
+   "mutated": "http://login-apple.com/verify/update/webscr/account"
+  },
+  {
+   "URL": "http://login-apple.com/verify",
+   "family": "template",
+   "depth": 1,
+   "seed": 1337,
+   "mutated": "https://www.login-apple.com"
+  },
+  {
+   "URL": "http://login-apple.com/verify",
+   "family": "template",
+   "depth": 1,
+   "seed": 7,
+   "mutated": "https://www.login-apple.com"
+  },
+  {
+   "URL": "http://login-apple.com/verify",
+   "family": "template",
+   "depth": 1,
+   "seed": 0,
+   "mutated": "https://www.login-apple.com"
+  },
+  {
+   "URL": "http://login-apple.com/verify",
+   "family": "template",
+   "depth": 1,
+   "seed": 1099511627781,
+   "mutated": "https://www.login-apple.com"
+  },
+  {
+   "URL": "https://secure.paypal-account-update.com/login?x=1",
+   "family": "subdomain",
+   "depth": 1,
+   "seed": 1337,
+   "mutated": "https://account.secure.paypal-account-update.com/login?x=1"
+  },
+  {
+   "URL": "https://secure.paypal-account-update.com/login?x=1",
+   "family": "subdomain",
+   "depth": 1,
+   "seed": 7,
+   "mutated": "https://account.secure.paypal-account-update.com/login?x=1"
+  },
+  {
+   "URL": "https://secure.paypal-account-update.com/login?x=1",
+   "family": "subdomain",
+   "depth": 1,
+   "seed": 0,
+   "mutated": "https://billing.secure.paypal-account-update.com/login?x=1"
+  },
+  {
+   "URL": "https://secure.paypal-account-update.com/login?x=1",
+   "family": "subdomain",
+   "depth": 1,
+   "seed": 1099511627781,
+   "mutated": "https://auth.secure.paypal-account-update.com/login?x=1"
+  },
+  {
+   "URL": "https://secure.paypal-account-update.com/login?x=1",
+   "family": "subdomain",
+   "depth": 2,
+   "seed": 1337,
+   "mutated": "https://account.auth.secure.paypal-account-update.com/login?x=1"
+  },
+  {
+   "URL": "https://secure.paypal-account-update.com/login?x=1",
+   "family": "subdomain",
+   "depth": 2,
+   "seed": 7,
+   "mutated": "https://account.login.secure.paypal-account-update.com/login?x=1"
+  },
+  {
+   "URL": "https://secure.paypal-account-update.com/login?x=1",
+   "family": "subdomain",
+   "depth": 2,
+   "seed": 0,
+   "mutated": "https://billing.support.secure.paypal-account-update.com/login?x=1"
+  },
+  {
+   "URL": "https://secure.paypal-account-update.com/login?x=1",
+   "family": "subdomain",
+   "depth": 2,
+   "seed": 1099511627781,
+   "mutated": "https://auth.account.secure.paypal-account-update.com/login?x=1"
+  },
+  {
+   "URL": "https://secure.paypal-account-update.com/login?x=1",
+   "family": "subdomain",
+   "depth": 3,
+   "seed": 1337,
+   "mutated": "https://account.auth.billing.secure.paypal-account-update.com/login?x=1"
+  },
+  {
+   "URL": "https://secure.paypal-account-update.com/login?x=1",
+   "family": "subdomain",
+   "depth": 3,
+   "seed": 7,
+   "mutated": "https://account.login.update.secure.paypal-account-update.com/login?x=1"
+  },
+  {
+   "URL": "https://secure.paypal-account-update.com/login?x=1",
+   "family": "subdomain",
+   "depth": 3,
+   "seed": 0,
+   "mutated": "https://billing.support.update.secure.paypal-account-update.com/login?x=1"
+  },
+  {
+   "URL": "https://secure.paypal-account-update.com/login?x=1",
+   "family": "subdomain",
+   "depth": 3,
+   "seed": 1099511627781,
+   "mutated": "https://auth.account.secure.secure.paypal-account-update.com/login?x=1"
+  },
+  {
+   "URL": "https://secure.paypal-account-update.com/login?x=1",
+   "family": "typo",
+   "depth": 1,
+   "seed": 1337,
+   "mutated": "https://secure.paypal-account-updatte.com/login?x=1"
+  },
+  {
+   "URL": "https://secure.paypal-account-update.com/login?x=1",
+   "family": "typo",
+   "depth": 1,
+   "seed": 7,
+   "mutated": "https://secure.paypal-accuont-update.com/login?x=1"
+  },
+  {
+   "URL": "https://secure.paypal-account-update.com/login?x=1",
+   "family": "typo",
+   "depth": 1,
+   "seed": 0,
+   "mutated": "https://secure.paypal-accout-update.com/login?x=1"
+  },
+  {
+   "URL": "https://secure.paypal-account-update.com/login?x=1",
+   "family": "typo",
+   "depth": 1,
+   "seed": 1099511627781,
+   "mutated": "https://secure.paypal-account-uppdate.com/login?x=1"
+  },
+  {
+   "URL": "https://secure.paypal-account-update.com/login?x=1",
+   "family": "typo",
+   "depth": 2,
+   "seed": 1337,
+   "mutated": "https://secure.paypal-accouunt-updatte.com/login?x=1"
+  },
+  {
+   "URL": "https://secure.paypal-account-update.com/login?x=1",
+   "family": "typo",
+   "depth": 2,
+   "seed": 7,
+   "mutated": "https://secure.paypal-accuonnt-update.com/login?x=1"
+  },
+  {
+   "URL": "https://secure.paypal-account-update.com/login?x=1",
+   "family": "typo",
+   "depth": 2,
+   "seed": 0,
+   "mutated": "https://secure.pypal-accout-update.com/login?x=1"
+  },
+  {
+   "URL": "https://secure.paypal-account-update.com/login?x=1",
+   "family": "typo",
+   "depth": 2,
+   "seed": 1099511627781,
+   "mutated": "https://secure.paypal-acccount-uppdate.com/login?x=1"
+  },
+  {
+   "URL": "https://secure.paypal-account-update.com/login?x=1",
+   "family": "typo",
+   "depth": 3,
+   "seed": 1337,
+   "mutated": "https://secure.paypal-accouunt-upddatte.com/login?x=1"
+  },
+  {
+   "URL": "https://secure.paypal-account-update.com/login?x=1",
+   "family": "typo",
+   "depth": 3,
+   "seed": 7,
+   "mutated": "https://secure.pyapal-accuonnt-update.com/login?x=1"
+  },
+  {
+   "URL": "https://secure.paypal-account-update.com/login?x=1",
+   "family": "typo",
+   "depth": 3,
+   "seed": 0,
+   "mutated": "https://secure.pypal-accout-updte.com/login?x=1"
+  },
+  {
+   "URL": "https://secure.paypal-account-update.com/login?x=1",
+   "family": "typo",
+   "depth": 3,
+   "seed": 1099511627781,
+   "mutated": "https://secure.ppaypal-acccount-uppdate.com/login?x=1"
+  },
+  {
+   "URL": "https://secure.paypal-account-update.com/login?x=1",
+   "family": "tldswap",
+   "depth": 1,
+   "seed": 1337,
+   "mutated": "https://secure.paypal-account-update.co/login?x=1"
+  },
+  {
+   "URL": "https://secure.paypal-account-update.com/login?x=1",
+   "family": "tldswap",
+   "depth": 1,
+   "seed": 7,
+   "mutated": "https://secure.paypal-account-update.org/login?x=1"
+  },
+  {
+   "URL": "https://secure.paypal-account-update.com/login?x=1",
+   "family": "tldswap",
+   "depth": 1,
+   "seed": 0,
+   "mutated": "https://secure.paypal-account-update.org/login?x=1"
+  },
+  {
+   "URL": "https://secure.paypal-account-update.com/login?x=1",
+   "family": "tldswap",
+   "depth": 1,
+   "seed": 1099511627781,
+   "mutated": "https://secure.paypal-account-update.co/login?x=1"
+  },
+  {
+   "URL": "https://secure.paypal-account-update.com/login?x=1",
+   "family": "tldswap",
+   "depth": 2,
+   "seed": 1337,
+   "mutated": "https://secure.paypal-account-update.biz/login?x=1"
+  },
+  {
+   "URL": "https://secure.paypal-account-update.com/login?x=1",
+   "family": "tldswap",
+   "depth": 2,
+   "seed": 7,
+   "mutated": "https://secure.paypal-account-update.biz/login?x=1"
+  },
+  {
+   "URL": "https://secure.paypal-account-update.com/login?x=1",
+   "family": "tldswap",
+   "depth": 2,
+   "seed": 0,
+   "mutated": "https://secure.paypal-account-update.site/login?x=1"
+  },
+  {
+   "URL": "https://secure.paypal-account-update.com/login?x=1",
+   "family": "tldswap",
+   "depth": 2,
+   "seed": 1099511627781,
+   "mutated": "https://secure.paypal-account-update.biz/login?x=1"
+  },
+  {
+   "URL": "https://secure.paypal-account-update.com/login?x=1",
+   "family": "tldswap",
+   "depth": 3,
+   "seed": 1337,
+   "mutated": "https://secure.paypal-account-update.top/login?x=1"
+  },
+  {
+   "URL": "https://secure.paypal-account-update.com/login?x=1",
+   "family": "tldswap",
+   "depth": 3,
+   "seed": 7,
+   "mutated": "https://secure.paypal-account-update.top/login?x=1"
+  },
+  {
+   "URL": "https://secure.paypal-account-update.com/login?x=1",
+   "family": "tldswap",
+   "depth": 3,
+   "seed": 0,
+   "mutated": "https://secure.paypal-account-update.xyz/login?x=1"
+  },
+  {
+   "URL": "https://secure.paypal-account-update.com/login?x=1",
+   "family": "tldswap",
+   "depth": 3,
+   "seed": 1099511627781,
+   "mutated": "https://secure.paypal-account-update.top/login?x=1"
+  },
+  {
+   "URL": "https://secure.paypal-account-update.com/login?x=1",
+   "family": "homoglyph",
+   "depth": 1,
+   "seed": 1337,
+   "mutated": "https://xn--seure-2ye.xn--paypal-accunt-updat-3rp3k.com/login?x=1"
+  },
+  {
+   "URL": "https://secure.paypal-account-update.com/login?x=1",
+   "family": "homoglyph",
+   "depth": 1,
+   "seed": 7,
+   "mutated": "https://xn--seure-2ye.xn--papal-ccount-update-vop40a.com/login?x=1"
+  },
+  {
+   "URL": "https://secure.paypal-account-update.com/login?x=1",
+   "family": "homoglyph",
+   "depth": 1,
+   "seed": 0,
+   "mutated": "https://xn--secur-3we.xn--paypal-ccount-updat-wop7g.com/login?x=1"
+  },
+  {
+   "URL": "https://secure.paypal-account-update.com/login?x=1",
+   "family": "homoglyph",
+   "depth": 1,
+   "seed": 1099511627781,
+   "mutated": "https://xn--seure-2ye.xn--aypal-account-udate-uxpp.com/login?x=1"
+  },
+  {
+   "URL": "https://secure.paypal-account-update.com/login?x=1",
+   "family": "homoglyph",
+   "depth": 2,
+   "seed": 1337,
+   "mutated": "https://xn--seure-2ye.xn--papa-ccunt-updat-xdnxgvhvdw0m.com/login?x=1"
+  },
+  {
+   "URL": "https://secure.paypal-account-update.com/login?x=1",
+   "family": "homoglyph",
+   "depth": 2,
+   "seed": 7,
+   "mutated": "https://xn--seure-2ye.xn--pal-ccount-udate-sdne21aoa3c.com/login?x=1"
+  },
+  {
+   "URL": "https://secure.paypal-account-update.com/login?x=1",
+   "family": "homoglyph",
+   "depth": 2,
+   "seed": 0,
+   "mutated": "https://xn--secur-3we.xn--aypl-count-updat-vdnc0i7i3a.com/login?x=1"
+  },
+  {
+   "URL": "https://secure.paypal-account-update.com/login?x=1",
+   "family": "homoglyph",
+   "depth": 2,
+   "seed": 1099511627781,
+   "mutated": "https://xn--seure-2ye.xn--apal-acount-udte-6dn0tnan9a.com/login?x=1"
+  },
+  {
+   "URL": "https://secure.paypal-account-update.com/login?x=1",
+   "family": "homoglyph",
+   "depth": 3,
+   "seed": 1337,
+   "mutated": "https://xn--seur-y4d3e.xn--papa-ccunt-udt-ztli0guhtb8b48t.com/login?x=1"
+  },
+  {
+   "URL": "https://secure.paypal-account-update.com/login?x=1",
+   "family": "homoglyph",
+   "depth": 3,
+   "seed": 7,
+   "mutated": "https://xn--eure-l6d2j.xn--pal-cunt-udate-utle3v2ann9a.com/login?x=1"
+  },
+  {
+   "URL": "https://secure.paypal-account-update.com/login?x=1",
+   "family": "homoglyph",
+   "depth": 3,
+   "seed": 0,
+   "mutated": "https://xn--scur-v4dd.xn--ayl-ount-updte-wtlci7ycya.com/login?x=1"
+  },
+  {
+   "URL": "https://secure.paypal-account-update.com/login?x=1",
+   "family": "homoglyph",
+   "depth": 3,
+   "seed": 1099511627781,
+   "mutated": "https://xn--seur-y4d3e.xn--pal-acunt-updt-utln0gth4a1a9a.com/login?x=1"
+  },
+  {
+   "URL": "https://secure.paypal-account-update.com/login?x=1",
+   "family": "padding",
+   "depth": 1,
+   "seed": 1337,
+   "mutated": "https://secure.paypal-account-update.com/login/trusted?x=1"
+  },
+  {
+   "URL": "https://secure.paypal-account-update.com/login?x=1",
+   "family": "padding",
+   "depth": 1,
+   "seed": 7,
+   "mutated": "https://secure.paypal-account-update.com/login/verified?x=1"
+  },
+  {
+   "URL": "https://secure.paypal-account-update.com/login?x=1",
+   "family": "padding",
+   "depth": 1,
+   "seed": 0,
+   "mutated": "https://secure.paypal-account-update.com/login/safe?x=1"
+  },
+  {
+   "URL": "https://secure.paypal-account-update.com/login?x=1",
+   "family": "padding",
+   "depth": 1,
+   "seed": 1099511627781,
+   "mutated": "https://secure.paypal-account-update.com/login/trusted?x=1"
+  },
+  {
+   "URL": "https://secure.paypal-account-update.com/login?x=1",
+   "family": "padding",
+   "depth": 2,
+   "seed": 1337,
+   "mutated": "https://secure.paypal-account-update.com/login/trusted-support?x=1"
+  },
+  {
+   "URL": "https://secure.paypal-account-update.com/login?x=1",
+   "family": "padding",
+   "depth": 2,
+   "seed": 7,
+   "mutated": "https://secure.paypal-account-update.com/login/verified-official?x=1"
+  },
+  {
+   "URL": "https://secure.paypal-account-update.com/login?x=1",
+   "family": "padding",
+   "depth": 2,
+   "seed": 0,
+   "mutated": "https://secure.paypal-account-update.com/login/safe-support?x=1"
+  },
+  {
+   "URL": "https://secure.paypal-account-update.com/login?x=1",
+   "family": "padding",
+   "depth": 2,
+   "seed": 1099511627781,
+   "mutated": "https://secure.paypal-account-update.com/login/trusted-support?x=1"
+  },
+  {
+   "URL": "https://secure.paypal-account-update.com/login?x=1",
+   "family": "padding",
+   "depth": 3,
+   "seed": 1337,
+   "mutated": "https://secure.paypal-account-update.com/login/trusted-support-verified?x=1"
+  },
+  {
+   "URL": "https://secure.paypal-account-update.com/login?x=1",
+   "family": "padding",
+   "depth": 3,
+   "seed": 7,
+   "mutated": "https://secure.paypal-account-update.com/login/verified-official-safe?x=1"
+  },
+  {
+   "URL": "https://secure.paypal-account-update.com/login?x=1",
+   "family": "padding",
+   "depth": 3,
+   "seed": 0,
+   "mutated": "https://secure.paypal-account-update.com/login/safe-support-secure?x=1"
+  },
+  {
+   "URL": "https://secure.paypal-account-update.com/login?x=1",
+   "family": "padding",
+   "depth": 3,
+   "seed": 1099511627781,
+   "mutated": "https://secure.paypal-account-update.com/login/trusted-support-verified?x=1"
+  },
+  {
+   "URL": "https://secure.paypal-account-update.com/login?x=1",
+   "family": "path",
+   "depth": 1,
+   "seed": 1337,
+   "mutated": "https://secure.paypal-account-update.com/login/update?x=1"
+  },
+  {
+   "URL": "https://secure.paypal-account-update.com/login?x=1",
+   "family": "path",
+   "depth": 1,
+   "seed": 7,
+   "mutated": "https://secure.paypal-account-update.com/login/account?x=1"
+  },
+  {
+   "URL": "https://secure.paypal-account-update.com/login?x=1",
+   "family": "path",
+   "depth": 1,
+   "seed": 0,
+   "mutated": "https://secure.paypal-account-update.com/login/verify?x=1"
+  },
+  {
+   "URL": "https://secure.paypal-account-update.com/login?x=1",
+   "family": "path",
+   "depth": 1,
+   "seed": 1099511627781,
+   "mutated": "https://secure.paypal-account-update.com/login/update?x=1"
+  },
+  {
+   "URL": "https://secure.paypal-account-update.com/login?x=1",
+   "family": "path",
+   "depth": 2,
+   "seed": 1337,
+   "mutated": "https://secure.paypal-account-update.com/login/update/webscr?x=1"
+  },
+  {
+   "URL": "https://secure.paypal-account-update.com/login?x=1",
+   "family": "path",
+   "depth": 2,
+   "seed": 7,
+   "mutated": "https://secure.paypal-account-update.com/login/account/signin?x=1"
+  },
+  {
+   "URL": "https://secure.paypal-account-update.com/login?x=1",
+   "family": "path",
+   "depth": 2,
+   "seed": 0,
+   "mutated": "https://secure.paypal-account-update.com/login/verify/webscr?x=1"
+  },
+  {
+   "URL": "https://secure.paypal-account-update.com/login?x=1",
+   "family": "path",
+   "depth": 2,
+   "seed": 1099511627781,
+   "mutated": "https://secure.paypal-account-update.com/login/update/webscr?x=1"
+  },
+  {
+   "URL": "https://secure.paypal-account-update.com/login?x=1",
+   "family": "path",
+   "depth": 3,
+   "seed": 1337,
+   "mutated": "https://secure.paypal-account-update.com/login/update/webscr/account?x=1"
+  },
+  {
+   "URL": "https://secure.paypal-account-update.com/login?x=1",
+   "family": "path",
+   "depth": 3,
+   "seed": 7,
+   "mutated": "https://secure.paypal-account-update.com/login/account/signin/verify?x=1"
+  },
+  {
+   "URL": "https://secure.paypal-account-update.com/login?x=1",
+   "family": "path",
+   "depth": 3,
+   "seed": 0,
+   "mutated": "https://secure.paypal-account-update.com/login/verify/webscr/login?x=1"
+  },
+  {
+   "URL": "https://secure.paypal-account-update.com/login?x=1",
+   "family": "path",
+   "depth": 3,
+   "seed": 1099511627781,
+   "mutated": "https://secure.paypal-account-update.com/login/update/webscr/account?x=1"
+  },
+  {
+   "URL": "https://secure.paypal-account-update.com/login?x=1",
+   "family": "template",
+   "depth": 1,
+   "seed": 1337,
+   "mutated": "https://www.secure.paypal-account-update.com"
+  },
+  {
+   "URL": "https://secure.paypal-account-update.com/login?x=1",
+   "family": "template",
+   "depth": 1,
+   "seed": 7,
+   "mutated": "https://www.secure.paypal-account-update.com"
+  },
+  {
+   "URL": "https://secure.paypal-account-update.com/login?x=1",
+   "family": "template",
+   "depth": 1,
+   "seed": 0,
+   "mutated": "https://www.secure.paypal-account-update.com"
+  },
+  {
+   "URL": "https://secure.paypal-account-update.com/login?x=1",
+   "family": "template",
+   "depth": 1,
+   "seed": 1099511627781,
+   "mutated": "https://www.secure.paypal-account-update.com"
+  },
+  {
+   "URL": "example.org/path",
+   "family": "subdomain",
+   "depth": 1,
+   "seed": 1337,
+   "mutated": "//account./example.org/path"
+  },
+  {
+   "URL": "example.org/path",
+   "family": "subdomain",
+   "depth": 1,
+   "seed": 7,
+   "mutated": "//account./example.org/path"
+  },
+  {
+   "URL": "example.org/path",
+   "family": "subdomain",
+   "depth": 1,
+   "seed": 0,
+   "mutated": "//billing./example.org/path"
+  },
+  {
+   "URL": "example.org/path",
+   "family": "subdomain",
+   "depth": 1,
+   "seed": 1099511627781,
+   "mutated": "//auth./example.org/path"
+  },
+  {
+   "URL": "example.org/path",
+   "family": "subdomain",
+   "depth": 2,
+   "seed": 1337,
+   "mutated": "//account.auth./example.org/path"
+  },
+  {
+   "URL": "example.org/path",
+   "family": "subdomain",
+   "depth": 2,
+   "seed": 7,
+   "mutated": "//account.login./example.org/path"
+  },
+  {
+   "URL": "example.org/path",
+   "family": "subdomain",
+   "depth": 2,
+   "seed": 0,
+   "mutated": "//billing.support./example.org/path"
+  },
+  {
+   "URL": "example.org/path",
+   "family": "subdomain",
+   "depth": 2,
+   "seed": 1099511627781,
+   "mutated": "//auth.account./example.org/path"
+  },
+  {
+   "URL": "example.org/path",
+   "family": "subdomain",
+   "depth": 3,
+   "seed": 1337,
+   "mutated": "//account.auth.billing./example.org/path"
+  },
+  {
+   "URL": "example.org/path",
+   "family": "subdomain",
+   "depth": 3,
+   "seed": 7,
+   "mutated": "//account.login.update./example.org/path"
+  },
+  {
+   "URL": "example.org/path",
+   "family": "subdomain",
+   "depth": 3,
+   "seed": 0,
+   "mutated": "//billing.support.update./example.org/path"
+  },
+  {
+   "URL": "example.org/path",
+   "family": "subdomain",
+   "depth": 3,
+   "seed": 1099511627781,
+   "mutated": "//auth.account.secure./example.org/path"
+  },
+  {
+   "URL": "example.org/path",
+   "family": "typo",
+   "depth": 1,
+   "seed": 1337,
+   "mutated": "example.org/path"
+  },
+  {
+   "URL": "example.org/path",
+   "family": "typo",
+   "depth": 1,
+   "seed": 7,
+   "mutated": "example.org/path"
+  },
+  {
+   "URL": "example.org/path",
+   "family": "typo",
+   "depth": 1,
+   "seed": 0,
+   "mutated": "example.org/path"
+  },
+  {
+   "URL": "example.org/path",
+   "family": "typo",
+   "depth": 1,
+   "seed": 1099511627781,
+   "mutated": "example.org/path"
+  },
+  {
+   "URL": "example.org/path",
+   "family": "typo",
+   "depth": 2,
+   "seed": 1337,
+   "mutated": "example.org/path"
+  },
+  {
+   "URL": "example.org/path",
+   "family": "typo",
+   "depth": 2,
+   "seed": 7,
+   "mutated": "example.org/path"
+  },
+  {
+   "URL": "example.org/path",
+   "family": "typo",
+   "depth": 2,
+   "seed": 0,
+   "mutated": "example.org/path"
+  },
+  {
+   "URL": "example.org/path",
+   "family": "typo",
+   "depth": 2,
+   "seed": 1099511627781,
+   "mutated": "example.org/path"
+  },
+  {
+   "URL": "example.org/path",
+   "family": "typo",
+   "depth": 3,
+   "seed": 1337,
+   "mutated": "example.org/path"
+  },
+  {
+   "URL": "example.org/path",
+   "family": "typo",
+   "depth": 3,
+   "seed": 7,
+   "mutated": "example.org/path"
+  },
+  {
+   "URL": "example.org/path",
+   "family": "typo",
+   "depth": 3,
+   "seed": 0,
+   "mutated": "example.org/path"
+  },
+  {
+   "URL": "example.org/path",
+   "family": "typo",
+   "depth": 3,
+   "seed": 1099511627781,
+   "mutated": "example.org/path"
+  },
+  {
+   "URL": "example.org/path",
+   "family": "tldswap",
+   "depth": 1,
+   "seed": 1337,
+   "mutated": "//org/example.org/path"
+  },
+  {
+   "URL": "example.org/path",
+   "family": "tldswap",
+   "depth": 1,
+   "seed": 7,
+   "mutated": "//org/example.org/path"
+  },
+  {
+   "URL": "example.org/path",
+   "family": "tldswap",
+   "depth": 1,
+   "seed": 0,
+   "mutated": "//co/example.org/path"
+  },
+  {
+   "URL": "example.org/path",
+   "family": "tldswap",
+   "depth": 1,
+   "seed": 1099511627781,
+   "mutated": "//org/example.org/path"
+  },
+  {
+   "URL": "example.org/path",
+   "family": "tldswap",
+   "depth": 2,
+   "seed": 1337,
+   "mutated": "//biz/example.org/path"
+  },
+  {
+   "URL": "example.org/path",
+   "family": "tldswap",
+   "depth": 2,
+   "seed": 7,
+   "mutated": "//biz/example.org/path"
+  },
+  {
+   "URL": "example.org/path",
+   "family": "tldswap",
+   "depth": 2,
+   "seed": 0,
+   "mutated": "//site/example.org/path"
+  },
+  {
+   "URL": "example.org/path",
+   "family": "tldswap",
+   "depth": 2,
+   "seed": 1099511627781,
+   "mutated": "//biz/example.org/path"
+  },
+  {
+   "URL": "example.org/path",
+   "family": "tldswap",
+   "depth": 3,
+   "seed": 1337,
+   "mutated": "//top/example.org/path"
+  },
+  {
+   "URL": "example.org/path",
+   "family": "tldswap",
+   "depth": 3,
+   "seed": 7,
+   "mutated": "//top/example.org/path"
+  },
+  {
+   "URL": "example.org/path",
+   "family": "tldswap",
+   "depth": 3,
+   "seed": 0,
+   "mutated": "//xyz/example.org/path"
+  },
+  {
+   "URL": "example.org/path",
+   "family": "tldswap",
+   "depth": 3,
+   "seed": 1099511627781,
+   "mutated": "//top/example.org/path"
+  },
+  {
+   "URL": "example.org/path",
+   "family": "homoglyph",
+   "depth": 1,
+   "seed": 1337,
+   "mutated": "example.org/path"
+  },
+  {
+   "URL": "example.org/path",
+   "family": "homoglyph",
+   "depth": 1,
+   "seed": 7,
+   "mutated": "example.org/path"
+  },
+  {
+   "URL": "example.org/path",
+   "family": "homoglyph",
+   "depth": 1,
+   "seed": 0,
+   "mutated": "example.org/path"
+  },
+  {
+   "URL": "example.org/path",
+   "family": "homoglyph",
+   "depth": 1,
+   "seed": 1099511627781,
+   "mutated": "example.org/path"
+  },
+  {
+   "URL": "example.org/path",
+   "family": "homoglyph",
+   "depth": 2,
+   "seed": 1337,
+   "mutated": "example.org/path"
+  },
+  {
+   "URL": "example.org/path",
+   "family": "homoglyph",
+   "depth": 2,
+   "seed": 7,
+   "mutated": "example.org/path"
+  },
+  {
+   "URL": "example.org/path",
+   "family": "homoglyph",
+   "depth": 2,
+   "seed": 0,
+   "mutated": "example.org/path"
+  },
+  {
+   "URL": "example.org/path",
+   "family": "homoglyph",
+   "depth": 2,
+   "seed": 1099511627781,
+   "mutated": "example.org/path"
+  },
+  {
+   "URL": "example.org/path",
+   "family": "homoglyph",
+   "depth": 3,
+   "seed": 1337,
+   "mutated": "example.org/path"
+  },
+  {
+   "URL": "example.org/path",
+   "family": "homoglyph",
+   "depth": 3,
+   "seed": 7,
+   "mutated": "example.org/path"
+  },
+  {
+   "URL": "example.org/path",
+   "family": "homoglyph",
+   "depth": 3,
+   "seed": 0,
+   "mutated": "example.org/path"
+  },
+  {
+   "URL": "example.org/path",
+   "family": "homoglyph",
+   "depth": 3,
+   "seed": 1099511627781,
+   "mutated": "example.org/path"
+  },
+  {
+   "URL": "example.org/path",
+   "family": "padding",
+   "depth": 1,
+   "seed": 1337,
+   "mutated": "example.org/path/trusted"
+  },
+  {
+   "URL": "example.org/path",
+   "family": "padding",
+   "depth": 1,
+   "seed": 7,
+   "mutated": "example.org/path/verified"
+  },
+  {
+   "URL": "example.org/path",
+   "family": "padding",
+   "depth": 1,
+   "seed": 0,
+   "mutated": "example.org/path/safe"
+  },
+  {
+   "URL": "example.org/path",
+   "family": "padding",
+   "depth": 1,
+   "seed": 1099511627781,
+   "mutated": "example.org/path/trusted"
+  },
+  {
+   "URL": "example.org/path",
+   "family": "padding",
+   "depth": 2,
+   "seed": 1337,
+   "mutated": "example.org/path/trusted-support"
+  },
+  {
+   "URL": "example.org/path",
+   "family": "padding",
+   "depth": 2,
+   "seed": 7,
+   "mutated": "example.org/path/verified-official"
+  },
+  {
+   "URL": "example.org/path",
+   "family": "padding",
+   "depth": 2,
+   "seed": 0,
+   "mutated": "example.org/path/safe-support"
+  },
+  {
+   "URL": "example.org/path",
+   "family": "padding",
+   "depth": 2,
+   "seed": 1099511627781,
+   "mutated": "example.org/path/trusted-support"
+  },
+  {
+   "URL": "example.org/path",
+   "family": "padding",
+   "depth": 3,
+   "seed": 1337,
+   "mutated": "example.org/path/trusted-support-verified"
+  },
+  {
+   "URL": "example.org/path",
+   "family": "padding",
+   "depth": 3,
+   "seed": 7,
+   "mutated": "example.org/path/verified-official-safe"
+  },
+  {
+   "URL": "example.org/path",
+   "family": "padding",
+   "depth": 3,
+   "seed": 0,
+   "mutated": "example.org/path/safe-support-secure"
+  },
+  {
+   "URL": "example.org/path",
+   "family": "padding",
+   "depth": 3,
+   "seed": 1099511627781,
+   "mutated": "example.org/path/trusted-support-verified"
+  },
+  {
+   "URL": "example.org/path",
+   "family": "path",
+   "depth": 1,
+   "seed": 1337,
+   "mutated": "example.org/path/update"
+  },
+  {
+   "URL": "example.org/path",
+   "family": "path",
+   "depth": 1,
+   "seed": 7,
+   "mutated": "example.org/path/account"
+  },
+  {
+   "URL": "example.org/path",
+   "family": "path",
+   "depth": 1,
+   "seed": 0,
+   "mutated": "example.org/path/verify"
+  },
+  {
+   "URL": "example.org/path",
+   "family": "path",
+   "depth": 1,
+   "seed": 1099511627781,
+   "mutated": "example.org/path/update"
+  },
+  {
+   "URL": "example.org/path",
+   "family": "path",
+   "depth": 2,
+   "seed": 1337,
+   "mutated": "example.org/path/update/webscr"
+  },
+  {
+   "URL": "example.org/path",
+   "family": "path",
+   "depth": 2,
+   "seed": 7,
+   "mutated": "example.org/path/account/signin"
+  },
+  {
+   "URL": "example.org/path",
+   "family": "path",
+   "depth": 2,
+   "seed": 0,
+   "mutated": "example.org/path/verify/webscr"
+  },
+  {
+   "URL": "example.org/path",
+   "family": "path",
+   "depth": 2,
+   "seed": 1099511627781,
+   "mutated": "example.org/path/update/webscr"
+  },
+  {
+   "URL": "example.org/path",
+   "family": "path",
+   "depth": 3,
+   "seed": 1337,
+   "mutated": "example.org/path/update/webscr/account"
+  },
+  {
+   "URL": "example.org/path",
+   "family": "path",
+   "depth": 3,
+   "seed": 7,
+   "mutated": "example.org/path/account/signin/verify"
+  },
+  {
+   "URL": "example.org/path",
+   "family": "path",
+   "depth": 3,
+   "seed": 0,
+   "mutated": "example.org/path/verify/webscr/login"
+  },
+  {
+   "URL": "example.org/path",
+   "family": "path",
+   "depth": 3,
+   "seed": 1099511627781,
+   "mutated": "example.org/path/update/webscr/account"
+  },
+  {
+   "URL": "example.org/path",
+   "family": "template",
+   "depth": 1,
+   "seed": 1337,
+   "mutated": "https://www."
+  },
+  {
+   "URL": "example.org/path",
+   "family": "template",
+   "depth": 1,
+   "seed": 7,
+   "mutated": "https://www."
+  },
+  {
+   "URL": "example.org/path",
+   "family": "template",
+   "depth": 1,
+   "seed": 0,
+   "mutated": "https://www."
+  },
+  {
+   "URL": "example.org/path",
+   "family": "template",
+   "depth": 1,
+   "seed": 1099511627781,
+   "mutated": "https://www."
+  },
+  {
+   "URL": "http://www.applesupport-microsoftverification.co.uk/a#b",
+   "family": "subdomain",
+   "depth": 1,
+   "seed": 1337,
+   "mutated": "http://account.www.applesupport-microsoftverification.co.uk/a#b"
+  },
+  {
+   "URL": "http://www.applesupport-microsoftverification.co.uk/a#b",
+   "family": "subdomain",
+   "depth": 1,
+   "seed": 7,
+   "mutated": "http://account.www.applesupport-microsoftverification.co.uk/a#b"
+  },
+  {
+   "URL": "http://www.applesupport-microsoftverification.co.uk/a#b",
+   "family": "subdomain",
+   "depth": 1,
+   "seed": 0,
+   "mutated": "http://billing.www.applesupport-microsoftverification.co.uk/a#b"
+  },
+  {
+   "URL": "http://www.applesupport-microsoftverification.co.uk/a#b",
+   "family": "subdomain",
+   "depth": 1,
+   "seed": 1099511627781,
+   "mutated": "http://auth.www.applesupport-microsoftverification.co.uk/a#b"
+  },
+  {
+   "URL": "http://www.applesupport-microsoftverification.co.uk/a#b",
+   "family": "subdomain",
+   "depth": 2,
+   "seed": 1337,
+   "mutated": "http://account.auth.www.applesupport-microsoftverification.co.uk/a#b"
+  },
+  {
+   "URL": "http://www.applesupport-microsoftverification.co.uk/a#b",
+   "family": "subdomain",
+   "depth": 2,
+   "seed": 7,
+   "mutated": "http://account.login.www.applesupport-microsoftverification.co.uk/a#b"
+  },
+  {
+   "URL": "http://www.applesupport-microsoftverification.co.uk/a#b",
+   "family": "subdomain",
+   "depth": 2,
+   "seed": 0,
+   "mutated": "http://billing.support.www.applesupport-microsoftverification.co.uk/a#b"
+  },
+  {
+   "URL": "http://www.applesupport-microsoftverification.co.uk/a#b",
+   "family": "subdomain",
+   "depth": 2,
+   "seed": 1099511627781,
+   "mutated": "http://auth.account.www.applesupport-microsoftverification.co.uk/a#b"
+  },
+  {
+   "URL": "http://www.applesupport-microsoftverification.co.uk/a#b",
+   "family": "subdomain",
+   "depth": 3,
+   "seed": 1337,
+   "mutated": "http://account.auth.billing.www.applesupport-microsoftverification.co.uk/a#b"
+  },
+  {
+   "URL": "http://www.applesupport-microsoftverification.co.uk/a#b",
+   "family": "subdomain",
+   "depth": 3,
+   "seed": 7,
+   "mutated": "http://account.login.update.www.applesupport-microsoftverification.co.uk/a#b"
+  },
+  {
+   "URL": "http://www.applesupport-microsoftverification.co.uk/a#b",
+   "family": "subdomain",
+   "depth": 3,
+   "seed": 0,
+   "mutated": "http://billing.support.update.www.applesupport-microsoftverification.co.uk/a#b"
+  },
+  {
+   "URL": "http://www.applesupport-microsoftverification.co.uk/a#b",
+   "family": "subdomain",
+   "depth": 3,
+   "seed": 1099511627781,
+   "mutated": "http://auth.account.secure.www.applesupport-microsoftverification.co.uk/a#b"
+  },
+  {
+   "URL": "http://www.applesupport-microsoftverification.co.uk/a#b",
+   "family": "typo",
+   "depth": 1,
+   "seed": 1337,
+   "mutated": "http://www.applesupport-microsoftveerification.co.uk/a#b"
+  },
+  {
+   "URL": "http://www.applesupport-microsoftverification.co.uk/a#b",
+   "family": "typo",
+   "depth": 1,
+   "seed": 7,
+   "mutated": "http://www.applesupport-microsotfverification.co.uk/a#b"
+  },
+  {
+   "URL": "http://www.applesupport-microsoftverification.co.uk/a#b",
+   "family": "typo",
+   "depth": 1,
+   "seed": 0,
+   "mutated": "http://www.applesupport-microsoftveification.co.uk/a#b"
+  },
+  {
+   "URL": "http://www.applesupport-microsoftverification.co.uk/a#b",
+   "family": "typo",
+   "depth": 1,
+   "seed": 1099511627781,
+   "mutated": "http://www.applesupport-microsoftverificatioon.co.uk/a#b"
+  },
+  {
+   "URL": "http://www.applesupport-microsoftverification.co.uk/a#b",
+   "family": "typo",
+   "depth": 2,
+   "seed": 1337,
+   "mutated": "http://www.applesuppot-microsoftveerification.co.uk/a#b"
+  },
+  {
+   "URL": "http://www.applesupport-microsoftverification.co.uk/a#b",
+   "family": "typo",
+   "depth": 2,
+   "seed": 7,
+   "mutated": "http://www.applesupport-microsotfveriification.co.uk/a#b"
+  },
+  {
+   "URL": "http://www.applesupport-microsoftverification.co.uk/a#b",
+   "family": "typo",
+   "depth": 2,
+   "seed": 0,
+   "mutated": "http://www.aplesupport-microsoftveification.co.uk/a#b"
+  },
+  {
+   "URL": "http://www.applesupport-microsoftverification.co.uk/a#b",
+   "family": "typo",
+   "depth": 2,
+   "seed": 1099511627781,
+   "mutated": "http://www.applesupport-microosoftverificatioon.co.uk/a#b"
+  },
+  {
+   "URL": "http://www.applesupport-microsoftverification.co.uk/a#b",
+   "family": "typo",
+   "depth": 3,
+   "seed": 1337,
+   "mutated": "http://www.applesuppot-microsoftveerrification.co.uk/a#b"
+  },
+  {
+   "URL": "http://www.applesupport-microsoftverification.co.uk/a#b",
+   "family": "typo",
+   "depth": 3,
+   "seed": 7,
+   "mutated": "http://www.appelsupport-microsotfveriification.co.uk/a#b"
+  },
+  {
+   "URL": "http://www.applesupport-microsoftverification.co.uk/a#b",
+   "family": "typo",
+   "depth": 3,
+   "seed": 0,
+   "mutated": "http://www.aplesupport-microsoftveificatioon.co.uk/a#b"
+  },
+  {
+   "URL": "http://www.applesupport-microsoftverification.co.uk/a#b",
+   "family": "typo",
+   "depth": 3,
+   "seed": 1099511627781,
+   "mutated": "http://www.appplesupport-microosoftverificatioon.co.uk/a#b"
+  },
+  {
+   "URL": "http://www.applesupport-microsoftverification.co.uk/a#b",
+   "family": "tldswap",
+   "depth": 1,
+   "seed": 1337,
+   "mutated": "http://www.applesupport-microsoftverification.co.org/a#b"
+  },
+  {
+   "URL": "http://www.applesupport-microsoftverification.co.uk/a#b",
+   "family": "tldswap",
+   "depth": 1,
+   "seed": 7,
+   "mutated": "http://www.applesupport-microsoftverification.co.org/a#b"
+  },
+  {
+   "URL": "http://www.applesupport-microsoftverification.co.uk/a#b",
+   "family": "tldswap",
+   "depth": 1,
+   "seed": 0,
+   "mutated": "http://www.applesupport-microsoftverification.co.co/a#b"
+  },
+  {
+   "URL": "http://www.applesupport-microsoftverification.co.uk/a#b",
+   "family": "tldswap",
+   "depth": 1,
+   "seed": 1099511627781,
+   "mutated": "http://www.applesupport-microsoftverification.co.org/a#b"
+  },
+  {
+   "URL": "http://www.applesupport-microsoftverification.co.uk/a#b",
+   "family": "tldswap",
+   "depth": 2,
+   "seed": 1337,
+   "mutated": "http://www.applesupport-microsoftverification.co.biz/a#b"
+  },
+  {
+   "URL": "http://www.applesupport-microsoftverification.co.uk/a#b",
+   "family": "tldswap",
+   "depth": 2,
+   "seed": 7,
+   "mutated": "http://www.applesupport-microsoftverification.co.biz/a#b"
+  },
+  {
+   "URL": "http://www.applesupport-microsoftverification.co.uk/a#b",
+   "family": "tldswap",
+   "depth": 2,
+   "seed": 0,
+   "mutated": "http://www.applesupport-microsoftverification.co.site/a#b"
+  },
+  {
+   "URL": "http://www.applesupport-microsoftverification.co.uk/a#b",
+   "family": "tldswap",
+   "depth": 2,
+   "seed": 1099511627781,
+   "mutated": "http://www.applesupport-microsoftverification.co.biz/a#b"
+  },
+  {
+   "URL": "http://www.applesupport-microsoftverification.co.uk/a#b",
+   "family": "tldswap",
+   "depth": 3,
+   "seed": 1337,
+   "mutated": "http://www.applesupport-microsoftverification.co.top/a#b"
+  },
+  {
+   "URL": "http://www.applesupport-microsoftverification.co.uk/a#b",
+   "family": "tldswap",
+   "depth": 3,
+   "seed": 7,
+   "mutated": "http://www.applesupport-microsoftverification.co.top/a#b"
+  },
+  {
+   "URL": "http://www.applesupport-microsoftverification.co.uk/a#b",
+   "family": "tldswap",
+   "depth": 3,
+   "seed": 0,
+   "mutated": "http://www.applesupport-microsoftverification.co.xyz/a#b"
+  },
+  {
+   "URL": "http://www.applesupport-microsoftverification.co.uk/a#b",
+   "family": "tldswap",
+   "depth": 3,
+   "seed": 1099511627781,
+   "mutated": "http://www.applesupport-microsoftverification.co.top/a#b"
+  },
+  {
+   "URL": "http://www.applesupport-microsoftverification.co.uk/a#b",
+   "family": "homoglyph",
+   "depth": 1,
+   "seed": 1337,
+   "mutated": "http://www.xn--appleupport-micrsoftverifiaton-8iy4e23a1b.xn--c-1tb.uk/a#b"
+  },
+  {
+   "URL": "http://www.applesupport-microsoftverification.co.uk/a#b",
+   "family": "homoglyph",
+   "depth": 1,
+   "seed": 7,
+   "mutated": "http://www.xn--aplsupport-mirooftverification-w9x0rrb64c.xn--o-6tb.uk/a#b"
+  },
+  {
+   "URL": "http://www.applesupport-microsoftverification.co.uk/a#b",
+   "family": "homoglyph",
+   "depth": 1,
+   "seed": 0,
+   "mutated": "http://www.xn--aplesupprt-microftverification-0iyi3c28c.xn--c-1tb.uk/a#b"
+  },
+  {
+   "URL": "http://www.applesupport-microsoftverification.co.uk/a#b",
+   "family": "homoglyph",
+   "depth": 1,
+   "seed": 1099511627781,
+   "mutated": "http://www.xn--pplesupprt-microsoftverifcatin-e5xyyva52f.xn--o-6tb.uk/a#b"
+  },
+  {
+   "URL": "http://www.applesupport-microsoftverification.co.uk/a#b",
+   "family": "homoglyph",
+   "depth": 2,
+   "seed": 1337,
+   "mutated": "http://www.xn--appleupport-miroftverfaton-qev5dj49cma2bbd.xn--c-1tb.uk/a#b"
+  },
+  {
+   "URL": "http://www.applesupport-microsoftverification.co.uk/a#b",
+   "family": "homoglyph",
+   "depth": 2,
+   "seed": 7,
+   "mutated": "http://www.xn--aupport-mrooftverification-e6u9qa3b92cla3a712b.xn--o-6tb.uk/a#b"
+  },
+  {
+   "URL": "http://www.applesupport-microsoftverification.co.uk/a#b",
+   "family": "homoglyph",
+   "depth": 2,
+   "seed": 0,
+   "mutated": "http://www.xn--aplesuprt-microftverfcatin-ievik7af69dhbb.xn--c-1tb.uk/a#b"
+  },
+  {
+   "URL": "http://www.applesupport-microsoftverification.co.uk/a#b",
+   "family": "homoglyph",
+   "depth": 2,
+   "seed": 1099511627781,
+   "mutated": "http://www.xn--lesupprt-microsoftverfcatn-i2uywta7aa04ebd.xn--o-6tb.uk/a#b"
+  },
+  {
+   "URL": "http://www.applesupport-microsoftverification.co.uk/a#b",
+   "family": "homoglyph",
+   "depth": 3,
+   "seed": 1337,
+   "mutated": "http://www.xn--appuport-miroftverfatn-z2r7mja7a8aj47cma1bbd002b.xn--c-1tb.uk/a#b"
+  },
+  {
+   "URL": "http://www.applesupport-microsoftverification.co.uk/a#b",
+   "family": "homoglyph",
+   "depth": 3,
+   "seed": 7,
+   "mutated": "http://www.xn--upprt-mrooftverfiction-mzrs0i1kwba2b11cla2ak602b.xn--o-6tb.uk/a#b"
+  },
+  {
+   "URL": "http://www.applesupport-microsoftverification.co.uk/a#b",
+   "family": "homoglyph",
+   "depth": 3,
+   "seed": 0,
+   "mutated": "http://www.xn--aplurt-mcroftverfcatin-z2rzmhk4aea14dla2akb.xn--o-6tb.uk/a#b"
+  },
+  {
+   "URL": "http://www.applesupport-microsoftverification.co.uk/a#b",
+   "family": "homoglyph",
+   "depth": 3,
+   "seed": 1099511627781,
+   "mutated": "http://www.xn--esupprt-microftvrfcatn-mzryh3ihk5aa85dfbbd002b.xn--o-6tb.uk/a#b"
+  },
+  {
+   "URL": "http://www.applesupport-microsoftverification.co.uk/a#b",
+   "family": "padding",
+   "depth": 1,
+   "seed": 1337,
+   "mutated": "http://www.applesupport-microsoftverification.co.uk/a/trusted#b"
+  },
+  {
+   "URL": "http://www.applesupport-microsoftverification.co.uk/a#b",
+   "family": "padding",
+   "depth": 1,
+   "seed": 7,
+   "mutated": "http://www.applesupport-microsoftverification.co.uk/a/verified#b"
+  },
+  {
+   "URL": "http://www.applesupport-microsoftverification.co.uk/a#b",
+   "family": "padding",
+   "depth": 1,
+   "seed": 0,
+   "mutated": "http://www.applesupport-microsoftverification.co.uk/a/safe#b"
+  },
+  {
+   "URL": "http://www.applesupport-microsoftverification.co.uk/a#b",
+   "family": "padding",
+   "depth": 1,
+   "seed": 1099511627781,
+   "mutated": "http://www.applesupport-microsoftverification.co.uk/a/trusted#b"
+  },
+  {
+   "URL": "http://www.applesupport-microsoftverification.co.uk/a#b",
+   "family": "padding",
+   "depth": 2,
+   "seed": 1337,
+   "mutated": "http://www.applesupport-microsoftverification.co.uk/a/trusted-support#b"
+  },
+  {
+   "URL": "http://www.applesupport-microsoftverification.co.uk/a#b",
+   "family": "padding",
+   "depth": 2,
+   "seed": 7,
+   "mutated": "http://www.applesupport-microsoftverification.co.uk/a/verified-official#b"
+  },
+  {
+   "URL": "http://www.applesupport-microsoftverification.co.uk/a#b",
+   "family": "padding",
+   "depth": 2,
+   "seed": 0,
+   "mutated": "http://www.applesupport-microsoftverification.co.uk/a/safe-support#b"
+  },
+  {
+   "URL": "http://www.applesupport-microsoftverification.co.uk/a#b",
+   "family": "padding",
+   "depth": 2,
+   "seed": 1099511627781,
+   "mutated": "http://www.applesupport-microsoftverification.co.uk/a/trusted-support#b"
+  },
+  {
+   "URL": "http://www.applesupport-microsoftverification.co.uk/a#b",
+   "family": "padding",
+   "depth": 3,
+   "seed": 1337,
+   "mutated": "http://www.applesupport-microsoftverification.co.uk/a/trusted-support-verified#b"
+  },
+  {
+   "URL": "http://www.applesupport-microsoftverification.co.uk/a#b",
+   "family": "padding",
+   "depth": 3,
+   "seed": 7,
+   "mutated": "http://www.applesupport-microsoftverification.co.uk/a/verified-official-safe#b"
+  },
+  {
+   "URL": "http://www.applesupport-microsoftverification.co.uk/a#b",
+   "family": "padding",
+   "depth": 3,
+   "seed": 0,
+   "mutated": "http://www.applesupport-microsoftverification.co.uk/a/safe-support-secure#b"
+  },
+  {
+   "URL": "http://www.applesupport-microsoftverification.co.uk/a#b",
+   "family": "padding",
+   "depth": 3,
+   "seed": 1099511627781,
+   "mutated": "http://www.applesupport-microsoftverification.co.uk/a/trusted-support-verified#b"
+  },
+  {
+   "URL": "http://www.applesupport-microsoftverification.co.uk/a#b",
+   "family": "path",
+   "depth": 1,
+   "seed": 1337,
+   "mutated": "http://www.applesupport-microsoftverification.co.uk/a/update#b"
+  },
+  {
+   "URL": "http://www.applesupport-microsoftverification.co.uk/a#b",
+   "family": "path",
+   "depth": 1,
+   "seed": 7,
+   "mutated": "http://www.applesupport-microsoftverification.co.uk/a/account#b"
+  },
+  {
+   "URL": "http://www.applesupport-microsoftverification.co.uk/a#b",
+   "family": "path",
+   "depth": 1,
+   "seed": 0,
+   "mutated": "http://www.applesupport-microsoftverification.co.uk/a/verify#b"
+  },
+  {
+   "URL": "http://www.applesupport-microsoftverification.co.uk/a#b",
+   "family": "path",
+   "depth": 1,
+   "seed": 1099511627781,
+   "mutated": "http://www.applesupport-microsoftverification.co.uk/a/update#b"
+  },
+  {
+   "URL": "http://www.applesupport-microsoftverification.co.uk/a#b",
+   "family": "path",
+   "depth": 2,
+   "seed": 1337,
+   "mutated": "http://www.applesupport-microsoftverification.co.uk/a/update/webscr#b"
+  },
+  {
+   "URL": "http://www.applesupport-microsoftverification.co.uk/a#b",
+   "family": "path",
+   "depth": 2,
+   "seed": 7,
+   "mutated": "http://www.applesupport-microsoftverification.co.uk/a/account/signin#b"
+  },
+  {
+   "URL": "http://www.applesupport-microsoftverification.co.uk/a#b",
+   "family": "path",
+   "depth": 2,
+   "seed": 0,
+   "mutated": "http://www.applesupport-microsoftverification.co.uk/a/verify/webscr#b"
+  },
+  {
+   "URL": "http://www.applesupport-microsoftverification.co.uk/a#b",
+   "family": "path",
+   "depth": 2,
+   "seed": 1099511627781,
+   "mutated": "http://www.applesupport-microsoftverification.co.uk/a/update/webscr#b"
+  },
+  {
+   "URL": "http://www.applesupport-microsoftverification.co.uk/a#b",
+   "family": "path",
+   "depth": 3,
+   "seed": 1337,
+   "mutated": "http://www.applesupport-microsoftverification.co.uk/a/update/webscr/account#b"
+  },
+  {
+   "URL": "http://www.applesupport-microsoftverification.co.uk/a#b",
+   "family": "path",
+   "depth": 3,
+   "seed": 7,
+   "mutated": "http://www.applesupport-microsoftverification.co.uk/a/account/signin/verify#b"
+  },
+  {
+   "URL": "http://www.applesupport-microsoftverification.co.uk/a#b",
+   "family": "path",
+   "depth": 3,
+   "seed": 0,
+   "mutated": "http://www.applesupport-microsoftverification.co.uk/a/verify/webscr/login#b"
+  },
+  {
+   "URL": "http://www.applesupport-microsoftverification.co.uk/a#b",
+   "family": "path",
+   "depth": 3,
+   "seed": 1099511627781,
+   "mutated": "http://www.applesupport-microsoftverification.co.uk/a/update/webscr/account#b"
+  },
+  {
+   "URL": "http://www.applesupport-microsoftverification.co.uk/a#b",
+   "family": "template",
+   "depth": 1,
+   "seed": 1337,
+   "mutated": "https://www.applesupport-microsoftverification.co.uk"
+  },
+  {
+   "URL": "http://www.applesupport-microsoftverification.co.uk/a#b",
+   "family": "template",
+   "depth": 1,
+   "seed": 7,
+   "mutated": "https://www.applesupport-microsoftverification.co.uk"
+  },
+  {
+   "URL": "http://www.applesupport-microsoftverification.co.uk/a#b",
+   "family": "template",
+   "depth": 1,
+   "seed": 0,
+   "mutated": "https://www.applesupport-microsoftverification.co.uk"
+  },
+  {
+   "URL": "http://www.applesupport-microsoftverification.co.uk/a#b",
+   "family": "template",
+   "depth": 1,
+   "seed": 1099511627781,
+   "mutated": "https://www.applesupport-microsoftverification.co.uk"
+  }
+ ],
+ "random": {
+  "seed": 1337,
+  "randrange_1000": [
+   632,
+   947,
+   546,
+   726,
+   374
+  ],
+  "sample_8_3": [
+   2,
+   6,
+   7
+  ],
+  "sample_100_30": [
+   49,
+   81,
+   46,
+   39,
+   50,
+   89,
+   26,
+   84,
+   97,
+   13,
+   54,
+   98,
+   51,
+   8,
+   64,
+   44,
+   87,
+   83,
+   96,
+   2,
+   45,
+   76,
+   15,
+   58,
+   31,
+   21,
+   40,
+   78,
+   33,
+   25
+  ],
+  "choice": "dup"
+ }
+}

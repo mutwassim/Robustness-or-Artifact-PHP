@@ -1,0 +1,46 @@
+# Python environments and caches
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.env
+.env.*
+!.env.example
+
+# Angular
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+
+# Full dataset (too large; only data/sample_inputs.csv is committed)
+data/*.csv
+!data/sample_inputs.csv
+PhiUSIIL_Phishing_URL_Dataset.csv
+bert_out/
+
+# OS / logs
+.DS_Store
+Thumbs.db
+*.log
+
+# External evaluation data (experiments/collect_external.py) and BERT checkpoints
+data/external/
+experiments/bert_out/
+
+# PHP backend
+backend/vendor/
+backend/models/*.php
+backend/.phpunit.cache/
+
+# LaTeX build files (commit paper/main.pdf, not these)
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz
+paper/*.spl
