@@ -58,7 +58,7 @@ ansible-playbook -i ansible/inventory.ini ansible/install_monitoring.yml
 ansible-playbook -i ansible/inventory.ini ansible/install_monitoring.yml   # second run: changed=0 for both containers
 ```
 
-The playbook reaches the containers through the instance's Docker daemon (`community.docker.docker` connection), installs Python if missing, installs `procps`, `htop` and `curl`, verifies them with `package_facts`, and checks that each service answers inside its container.
+The playbook reaches the containers through the instance's Docker daemon (`community.docker.docker` connection), installs Python if missing, installs `procps` (`procps-ng` on Alpine), `htop` and `curl`, verifies them with `package_facts`, and checks that each service answers inside its container.
 
 ## 5. Check and operate
 

@@ -11,7 +11,7 @@
   vars:
     monitoring_packages:
       Debian: [procps, htop, curl]   # phishing-backend (php:8.3-apache, Debian)
-      Alpine: [procps, htop, curl]   # phishing-frontend (nginx:alpine)
+      Alpine: [procps-ng, htop, curl]   # phishing-frontend (nginx:alpine; Alpine's procps package is named procps-ng)
     health_urls:
       phishing-backend: http://localhost/health
       phishing-frontend: http://localhost/
@@ -41,14 +41,14 @@
         update_cache: true
         cache_valid_time: 3600
         install_recommends: false
-      when: ansible_os_family == 'Debian'
+      when: ansible_facts['os_family'] == 'Debian'
 
     - name: Install monitoring packages (Alpine)
       community.general.apk:
         name: "{{ monitoring_packages.Alpine }}"
         state: present
         update_cache: true
-      when: ansible_os_family == 'Alpine'
+      when: ansible_facts['os_family'] == 'Alpine'
 
     - name: Read the installed package list
       ansible.builtin.package_facts:
@@ -58,7 +58,7 @@
         that: item in ansible_facts.packages
         fail_msg: "{{ item }} is not installed in {{ inventory_hostname }}"
         quiet: true
-      loop: "{{ monitoring_packages[ansible_os_family] }}"
+      loop: "{{ monitoring_packages[ansible_facts['os_family']] }}"
 
     - name: Verify the tools run
       ansible.builtin.command: "{{ item }}"

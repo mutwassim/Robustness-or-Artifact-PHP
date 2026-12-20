@@ -354,7 +354,7 @@ ansible-playbook -i ansible/inventory.ini ansible/install_monitoring.yml # monit
 | --- | --- |
 | `ansible/inventory.ini` | `[ec2]` host (local by default, SSH variant commented) and `[containers]` reached through Docker |
 | `ansible/deploy_ec2.yml` | Installs Docker Engine + Compose plugin, adds swap, writes `.env`, `docker compose up --build`, checks `/api/health` |
-| `ansible/install_monitoring.yml` | Installs and verifies `procps`, `htop`, `curl` in each container; checks each service answers; idempotent (second run `changed=0`, enforced in CI) |
+| `ansible/install_monitoring.yml` | Installs and verifies `procps` (`procps-ng` on Alpine), `htop`, `curl` in each container; checks each service answers; idempotent (second run `changed=0`, enforced in CI) |
 
 Security group: allow **22** (your IP) and **80** (anyone). The app is then at `http://<EC2 public IP or DNS>/`.
 
