@@ -5,7 +5,8 @@
 # ---- Stage 1: export the scikit-learn bundles to PHP arrays -------------------
 FROM python:3.11-slim AS export
 WORKDIR /src
-ENV PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1
+ENV PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1 \
+    PIP_DEFAULT_TIMEOUT=120 PIP_RETRIES=10
 COPY ml/requirements.txt ml/requirements.txt
 RUN pip install -r ml/requirements.txt
 COPY ml/url_utils.py ml/attacks.py ml/export_model.py ml/
